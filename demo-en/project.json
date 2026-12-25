@@ -1,0 +1,125 @@
+{
+  "project": "AVS-Light-EN",
+  "title": "Warm evening",
+  "mode": "demo",
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "audience": "App user",
+  "goal": "Turn on the light",
+  "ending": "Confirm the color temperature",
+  "passports": [
+    {
+      "id": "Lamp",
+      "type": "product",
+      "source": "light.html",
+      "fixed": {
+        "Room": "Living room",
+        "Color temperature": "2700 K"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "01",
+      "action": "Choose a scene",
+      "purpose": "Before switching on",
+      "camera": "App screen",
+      "physics": "Check the switch state",
+      "emotion": "Calm",
+      "method": "Screen capture",
+      "duration": 1,
+      "first": "01.jpg",
+      "refs": [
+        "Lamp"
+      ],
+      "selected": "A",
+      "takes": [
+        {
+          "id": "A",
+          "file": "take-a.mp4",
+          "start": 0,
+          "model": "Wide shot",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        },
+        {
+          "id": "B",
+          "file": "take-b.mp4",
+          "start": 0,
+          "model": "Close-up",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "action": "Tap the button",
+      "purpose": "Show the interaction",
+      "camera": "App screen",
+      "physics": "Check the switch state",
+      "emotion": "Calm",
+      "method": "Screen capture",
+      "duration": 1,
+      "first": "02.jpg",
+      "refs": [
+        "Lamp"
+      ],
+      "selected": "B",
+      "takes": [
+        {
+          "id": "A",
+          "file": "take-a.mp4",
+          "start": 1,
+          "model": "Wide shot",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        },
+        {
+          "id": "B",
+          "file": "take-b.mp4",
+          "start": 1,
+          "model": "Close-up",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "action": "Warm light",
+      "purpose": "Confirm the result",
+      "camera": "App screen",
+      "physics": "Check the switch state",
+      "emotion": "Calm",
+      "method": "Screen capture",
+      "duration": 2,
+      "first": "03.jpg",
+      "refs": [
+        "Lamp"
+      ],
+      "selected": "A",
+      "takes": [
+        {
+          "id": "A",
+          "file": "take-a.mp4",
+          "start": 2,
+          "model": "Wide shot",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        },
+        {
+          "id": "B",
+          "file": "take-b.mp4",
+          "start": 2,
+          "model": "Close-up",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        }
+      ]
+    }
+  ],
+  "master": "master.mp4",
+  "qc": "report.json"
+}

@@ -3,7 +3,7 @@ import {homedir} from 'node:os';
 import {join,delimiter,isAbsolute,resolve,dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 
-export const version='4.1.0';
+export const version='4.1.1';
 export const configFile=join(process.env.AVS_CONFIG_DIR || join(homedir(),'.config','asemic-video-studio'),'settings.json');
 const windows=process.platform==='win32';
 export function settings(){

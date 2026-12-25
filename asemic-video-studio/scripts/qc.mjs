@@ -1,3 +1,4 @@
+import {tr} from './i18n.mjs';
 import {check,cli,keys,local,read,run,source,verify,write,rate} from './lib.mjs';
 function intervals(log,type,duration){
   const events=[...log.matchAll(new RegExp(type+'_(start|end)\\s*[:=]\\s*(-?[\\d.]+)','g'))];
@@ -36,16 +37,16 @@ export function qc(file,profile={}){
     const allow=profile.allow?.find(x=>x.type===e.type&&Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.start<=e.start&&x.end>=e.end&&x.reason?.trim());
     if(allow)accepted.push({...e,reason:allow.reason});else review.push(e);
   }
-  if(profile.audio===true&&!a)errors.push('Нет обязательной аудиодорожки');
-  if(profile.audio===false&&a)errors.push('Обнаружена запрещённая аудиодорожка');
-  if(profile.audio===true&&review.some(x=>x.type==='silence'&&x.end-x.start>=duration-.03))errors.push('Вся обязательная дорожка беззвучна');
+  if(profile.audio===true&&!a)errors.push(tr('Нет обязательной аудиодорожки'));
+  if(profile.audio===false&&a)errors.push(tr('Обнаружена запрещённая аудиодорожка'));
+  if(profile.audio===true&&review.some(x=>x.type==='silence'&&x.end-x.start>=duration-.03))errors.push(tr('Вся обязательная дорожка беззвучна'));
   for(const [k,val] of Object.entries({width:v.width,height:v.height,frames:Number(v.nb_frames)}))
-    if(profile[k]!==undefined&&val!==profile[k])errors.push(k+' — получено '+val+', ожидалось '+profile[k]);
-  if(profile.fps!==undefined&&Math.abs(rate(profile.fps)-rate(v.avg_frame_rate))>1e-5)errors.push('Частота кадров');
+    if(profile[k]!==undefined&&val!==profile[k])errors.push(k+tr(' — получено ')+val+tr(', ожидалось ')+profile[k]);
+  if(profile.fps!==undefined&&Math.abs(rate(profile.fps)-rate(v.avg_frame_rate))>1e-5)errors.push(tr('Частота кадров'));
   for(const [name,value,dir] of [['minLUFS',loudness,1],['maxLUFS',loudness,-1],['maxPeak',peak,-1]])
-    if(profile[name]!==undefined&&(value===null||!Number.isFinite(profile[name])||dir*value<dir*profile[name]))errors.push(name+' — '+(value??'нет измерения'));
+    if(profile[name]!==undefined&&(value===null||!Number.isFinite(profile[name])||dir*value<dir*profile[name]))errors.push(name+' — '+(value??tr('нет измерения')));
   return {status:errors.length?'fail':review.length||meta.warnings.length?'review':'measured',errors,review,accepted,cuts,loudness,peak,meta,
-    manual:['Физика и идентичность','Синхронность губ и речь','Титры и стыки','Прослушивание микса']};
+    manual:[tr('Физика и идентичность'),tr('Синхронность губ и речь'),tr('Титры и стыки'),tr('Прослушивание микса')]};
 }
 if(import.meta.main)cli((file,profile,out)=>{
   const report=qc(file,profile&&profile!=='-'?read(local(profile)):{});

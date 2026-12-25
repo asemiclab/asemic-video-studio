@@ -314,7 +314,11 @@ header{background:#fff;border-bottom:1px solid #dfe1e2;position:sticky;top:0;z-i
 .identity{min-height:72px;justify-content:space-between}
 .brand{font:800 20px/1.2 var(--head);letter-spacing:-.65px;white-space:nowrap;gap:11px}
 .brand img{width:37px;height:34px}
-.account{gap:20px}
+.account{gap:12px}
+#language{font:650 13px var(--mono);width:46px;padding:0}
+#save{min-width:194px}
+@media(max-width:600px){.account{gap:6px}}
+@media(max-width:350px){.identity .brand{font-size:14px;gap:4px}.identity .brand img{width:24px}.identity{gap:4px}}
 #save{--icon:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iNDgwIDg0IDI0IDI0IiBmaWxsPSJub25lIj4NCjxwYXRoIGQ9Ik00ODQgOTkuNTk5NkM0ODQgMTAwLjc1MyA0ODQuMDAyIDEwMS40OTggNDg0LjA0OCAxMDIuMDY0QzQ4NC4wOTIgMTAyLjYwOCA0ODQuMTY3IDEwMi44MDkgNDg0LjIxOCAxMDIuOTA4QzQ4NC40MSAxMDMuMjg0IDQ4NC43MTYgMTAzLjU5IDQ4NS4wOTIgMTAzLjc4MkM0ODUuMTkxIDEwMy44MzMgNDg1LjM5MiAxMDMuOTA4IDQ4NS45MzYgMTAzLjk1MkM0ODYuNTAyIDEwMy45OTggNDg3LjI0NyAxMDQgNDg4LjQgMTA0SDQ5NS42QzQ5Ni43NTMgMTA0IDQ5Ny40OTggMTAzLjk5OCA0OTguMDY0IDEwMy45NTJDNDk4LjYwOCAxMDMuOTA4IDQ5OC44MDkgMTAzLjgzMyA0OTguOTA4IDEwMy43ODJDNDk5LjI4NCAxMDMuNTkgNDk5LjU5IDEwMy4yODQgNDk5Ljc4MiAxMDIuOTA4QzQ5OS44MzMgMTAyLjgwOSA0OTkuOTA4IDEwMi42MDggNDk5Ljk1MiAxMDIuMDY0QzQ5OS45OTggMTAxLjQ5OCA1MDAgMTAwLjc1MyA1MDAgOTkuNTk5NlY5Nkg1MDJWOTkuNTk5NkM1MDIgMTAxLjg0IDUwMiAxMDIuOTYxIDUwMS41NjQgMTAzLjgxNkw1MDEuNDEgMTA0LjA5MkM1MDEuMDI2IDEwNC43MTggNTAwLjQ3NSAxMDUuMjI5IDQ5OS44MTYgMTA1LjU2NEw0OTkuNjUyIDEwNS42NDFDNDk4LjgxNiAxMDYgNDk3LjcgMTA2IDQ5NS42IDEwNkg0ODguNEw0ODYuOTE2IDEwNS45OTNDNDg1LjcyNCAxMDUuOTc0IDQ4NC45NjEgMTA1LjkwNCA0ODQuMzQ4IDEwNS42NDFMNDg0LjE4NCAxMDUuNTY0QzQ4My41MjUgMTA1LjIyOSA0ODIuOTc0IDEwNC43MTggNDgyLjU5IDEwNC4wOTJMNDgyLjQzNiAxMDMuODE2QzQ4MiAxMDIuOTYxIDQ4MiAxMDEuODQgNDgyIDk5LjU5OTZWOTZINDg0Vjk5LjU5OTZaIiBmaWxsPSIjMUYxRjFGIiAvPg0KPHBhdGggZD0iTTQ5MyA5Ny41ODVMNDk1LjUzNSA5NS4wNDk4TDQ5Ni45NSA5Ni40NjQ4TDQ5MiAxMDEuNDE0TDQ4Ny4wNTEgOTYuNDY0OEw0ODguNDY1IDk1LjA0OThMNDkxIDk3LjU4NVY4Nkg0OTNWOTcuNTg1WiIgZmlsbD0iIzFGMUYxRiIgLz4NCg0KPC9zdmc+');padding-inline:17px}
 #ver{font:12px var(--mono);color:var(--muted)}
 main{padding-bottom:20px}
@@ -415,7 +419,7 @@ footer{padding:15px 0 0;margin-top:18px;border-top:1px solid var(--frame);font-s
 <body>
 <header><div class="identity">
 <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTEuNSIgaGVpZ2h0PSIxMzgiIHZpZXdCb3g9IjE0NyA0NTcgMTUxLjUgMTM4IiBmaWxsPSJub25lIj4NCjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQ2X2xpbmVhcl8xNjlfMTQ2NSIgeDE9IjIyMi43ODMiIHkxPSI0ODAuMjM0IiB4Mj0iMjY5LjkyMSIgeTI9IjQ4MC4yMzQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4NCjxzdG9wIHN0b3AtY29sb3I9IiMxRjFGMUYiIHN0b3Atb3BhY2l0eT0iMCIgLz4NCjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFGMUYxRiIgLz4NCjwvbGluZWFyR3JhZGllbnQ+DQo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50N19saW5lYXJfMTY5XzE0NjUiIHgxPSIyMzguNzA2IiB5MT0iNTg5Ljg1OSIgeDI9IjI2Mi40MDQiIHkyPSI1NDguOTYyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+DQo8c3RvcCBzdG9wLWNvbG9yPSIjREJGMTYyIiAvPg0KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjREJGMTYyIiBzdG9wLW9wYWNpdHk9IjAiIC8+DQo8L2xpbmVhckdyYWRpZW50Pg0KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDhfbGluZWFyXzE2OV8xNDY1IiB4MT0iMTU5LjcyMiIgeTE9IjUwNy45MTUiIHgyPSIxODMuNDIxIiB5Mj0iNTQ4LjgxMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPg0KPHN0b3Agc3RvcC1jb2xvcj0iI0RCRjE2MiIgLz4NCjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0RCRjE2MiIgc3RvcC1vcGFjaXR5PSIwIiAvPg0KPC9saW5lYXJHcmFkaWVudD4NCjwvZGVmcz48cGF0aCBkPSJNMjk0IDUyNkMyOTQgNTE1LjIwMyAyODQuNSA1MDUuNTI4IDI2OS40MTIgNDk4LjkzOEMyNzEuMzY4IDQ4Mi41MzMgMjY3LjczNSA0NjkuNDkyIDI1OC4zNzUgNDY0LjAyNEMyNDkuMTU0IDQ1OC42OTYgMjM2LjAyMiA0NjIuMDYxIDIyMi43NSA0NzEuODc2QzIwOS42MTggNDYyLjA2MSAxOTYuNDg1IDQ1OC41NTUgMTg3LjEyNSA0NjQuMDI0QzE3Ny43NjUgNDY5LjQ5MiAxNzQuMjcyIDQ4Mi41MzMgMTc2LjA4OCA0OTguOTM4QzE2MSA1MDUuNTI4IDE1MS41IDUxNS4yMDMgMTUxLjUgNTI2QzE1MS41IDUzNi43OTcgMTYxIDU0Ni40NzIgMTc2LjA4OCA1NTMuMDYyQzE3NC4yNzIgNTY5LjQ2NyAxNzcuNzY1IDU4Mi42NDggMTg3LjEyNSA1ODcuOTc2QzE5Ni40ODUgNTkzLjQ0NSAyMDkuNjE4IDU4OS45MzkgMjIyLjc1IDU4MC4xMjRDMjM1Ljg4MiA1ODkuOTM5IDI0OS4wMTUgNTkzLjQ0NSAyNTguMzc1IDU4Ny45NzZDMjY3LjczNSA1ODIuNTA4IDI3MS4yMjggNTY5LjQ2NyAyNjkuNDEyIDU1My4wNjJDMjg0LjUgNTQ2LjQ3MiAyOTQgNTM2Ljc5NyAyOTQgNTI2WiIgZmlsbD0iIzdDQTVBNSIgLz4NCjxwYXRoIGQ9Ik0yMjIuNzUgNTM3LjkxOUMyMjkuMzA4IDUzNy45MTkgMjM0LjYyNSA1MzIuNTgyIDIzNC42MjUgNTI2QzIzNC42MjUgNTE5LjQxOCAyMjkuMzA4IDUxNC4wODIgMjIyLjc1IDUxNC4wODJDMjE2LjE5MiA1MTQuMDgyIDIxMC44NzUgNTE5LjQxOCAyMTAuODc1IDUyNkMyMTAuODc1IDUzMi41ODIgMjE2LjE5MiA1MzcuOTE5IDIyMi43NSA1MzcuOTE5WiIgZmlsbD0iIzFGMUYxRiIgLz4NCjxwYXRoIGQ9Ik0xOTEuODc1IDUwOC4wNTJDMjAwLjgxNiA0OTIuNDg4IDIxMS44NTMgNDgwLjAwOSAyMjIuNzUgNDcxLjg3NkMyMDkuNjE3IDQ2Mi4wNjEgMTk2LjQ4NSA0NTguNTU1IDE4Ny4xMjUgNDY0LjAyNEMxNzMuMDE1IDQ3Mi4xNTcgMTcyLjAzNyA0OTcuOTU3IDE4My4yMTMgNTI2QzE4NS41ODggNTIwLjExMSAxODguNTIyIDUxNC4wODIgMTkxLjg3NSA1MDguMDUyWiIgZmlsbD0iI0RCRjE2MiIgLz4NCjxwYXRoIG9wYWNpdHk9IjAuNCIgZD0iTTI0Mi41ODggNDkxLjY0N0MyNDYuNSA0OTYuNjk1IDI1MC4yNzIgNTAyLjE2MyAyNTMuNjI1IDUwOC4xOTJDMjYyLjU2NiA1MjMuNzU3IDI2Ny44NzUgNTM5LjQ2MSAyNjkuNDExIDU1My4wNjJDMjg0LjUgNTQ2LjQ3MiAyOTQgNTM2Ljc5NyAyOTQgNTI2QzI5NCA1MDkuNzM1IDI3Mi4zNDUgNDk1Ljk5MyAyNDIuNTg4IDQ5MS42NDdaIiBmaWxsPSIjMUYxRjFGIiAvPg0KPHBhdGggb3BhY2l0eT0iMC40IiBkPSJNMjIyLjc1IDU2MS43NTVDMjA0Ljg2OCA1NjEuNzU1IDE4OC42NjIgNTU4LjM5IDE3Ni4wODggNTUzLjA2MkMxNzQuMjcyIDU2OS40NjcgMTc3Ljc2NSA1ODIuNjQ4IDE4Ny4xMjUgNTg3Ljk3NkMyMDEuMjM1IDU5Ni4xMDkgMjI0LjAwNyA1ODQuMDUgMjQyLjU4OCA1NjAuMzUzQzIzNi4zMDEgNTYxLjMzNSAyMjkuNTk2IDU2MS43NTUgMjIyLjc1IDU2MS43NTVaIiBmaWxsPSIjMUYxRjFGIiAvPg0KPHBhdGggZD0iTTI1OC4zNzUgNDY0LjAyNEMyNDkuMTU0IDQ1OC42OTYgMjM2LjAyMiA0NjIuMDYxIDIyMi43NSA0NzEuODc2VjQ5MC4xMDRDMjQwLjYzMiA0OTAuMTA0IDI1Ni44MzggNDkzLjQ3IDI2OS40MTIgNDk4Ljc5OEMyNzEuMzY4IDQ4Mi41MzMgMjY3LjczNSA0NjkuNDkyIDI1OC4zNzUgNDY0LjAyNFoiIGZpbGw9InVybCgjcGFpbnQ2X2xpbmVhcl8xNjlfMTQ2NSkiIC8+DQo8cGF0aCBkPSJNMjUzLjYyNSA1NDMuOTQ4QzI0NC42ODQgNTU5LjUxMiAyMzMuNjQ3IDU3MS45OTEgMjIyLjc1IDU4MC4xMjRDMjM1Ljg4MiA1ODkuOTM5IDI0OS4wMTUgNTkzLjQ0NSAyNTguMzc1IDU4Ny45NzZDMjY3LjczNSA1ODIuNTA4IDI3MS4yMjggNTY5LjQ2NyAyNjkuNDEyIDU1My4wNjJMMjUzLjYyNSA1NDMuOTQ4WiIgZmlsbD0idXJsKCNwYWludDdfbGluZWFyXzE2OV8xNDY1KSIgLz4NCjxwYXRoIGQ9Ik0xNzYuMDg4IDU1My4wNjJMMTkxLjg3NSA1NDMuOTQ4QzE4Mi45MzQgNTI4LjM4NCAxNzcuNjI1IDUxMi42NzkgMTc2LjA4OCA0OTkuMDc4QzE2MSA1MDUuNTI4IDE1MS41IDUxNS4yMDMgMTUxLjUgNTI2QzE1MS41IDUzNi43OTcgMTYxIDU0Ni40NzIgMTc2LjA4OCA1NTMuMDYyWiIgZmlsbD0idXJsKCNwYWludDhfbGluZWFyXzE2OV8xNDY1KSIgLz4NCg0KPC9zdmc+" alt="" width="37" height="34"><strong>Asemic Video Studio</strong></div>
-<div class="account"><small id="ver" title="Идентификатор редакции"></small><button class="primary ico" id="save" aria-label="Экспорт решений" title="Экспорт решений"><span>Экспорт решений</span></button></div>
+<div class="account"><small id="ver" title="Идентификатор редакции"></small><button id="language" type="button" aria-label="Switch to English">EN</button><button class="primary ico" id="save" aria-label="Экспорт решений" title="Экспорт решений"><span>Экспорт решений</span></button></div>
 </div></header>
 <main>
 <div class="summary"><div class="grow"><h1 id="title"></h1><p id="subtitle"></p></div><output id="cost"></output></div>
@@ -446,9 +450,58 @@ footer{padding:15px 0 0;margin-top:18px;border-top:1px solid var(--frame);font-s
 </main>
 <script>
 const data={"project":"AVS-Light","title":"Тёплый вечер","goal":"Включение света","fps":24,"report":{"direction":["Демонстрация","Какое действие можно повторить?","Исходное состояние, одно действие, читаемый результат реальной сборки"],"gaps":[],"frames":96,"seconds":4,"shots":[{"id":"01","from":0,"to":24,"risks":[],"joins":[],"fixes":[]},{"id":"02","from":24,"to":48,"risks":[],"joins":[],"fixes":[]},{"id":"03","from":48,"to":96,"risks":[],"joins":[],"fixes":[]}]},"master":{"url":"master.mp4","size":198608,"modified":1798208852069.7896},"history":[],"comments":[],"passports":[{"id":"Светильник","type":"product","fixed":{"Комната":"гостиная","Температура":"2700 К"}}],"shots":[{"id":"01","action":"Выбор сценария","purpose":"До включения","camera":"Экран приложения","duration":1,"first":{"url":"01.jpg","size":28274,"modified":1798208852846.5962},"last":null,"selected":"A","from":0,"to":24,"risks":[],"joins":[],"fixes":[],"takes":[{"id":"A","model":"Общий план","start":0,"mute":false,"media":{"url":"take-a.mp4","size":83848,"modified":1798208834725.527},"billed":0,"estimate":0},{"id":"B","model":"С приближением","start":0,"mute":false,"media":{"url":"take-b.mp4","size":160352,"modified":1798208841303.2056},"billed":0,"estimate":0}]},{"id":"02","action":"Касание кнопки","purpose":"Показать действие","camera":"Экран приложения","duration":1,"first":{"url":"02.jpg","size":41889,"modified":1798208852948.5642},"last":null,"selected":"B","from":24,"to":48,"risks":[],"joins":[],"fixes":[],"takes":[{"id":"A","model":"Общий план","start":1,"mute":false,"media":{"url":"take-a.mp4","size":83848,"modified":1798208834725.527},"billed":0,"estimate":0},{"id":"B","model":"С приближением","start":1,"mute":false,"media":{"url":"take-b.mp4","size":160352,"modified":1798208841303.2056},"billed":0,"estimate":0}]},{"id":"03","action":"Тёплый свет","purpose":"Проверить состояние","camera":"Экран приложения","duration":2,"first":{"url":"03.jpg","size":42337,"modified":1798208853039.3384},"last":null,"selected":"A","from":48,"to":96,"risks":[],"joins":[],"fixes":[],"takes":[{"id":"A","model":"Общий план","start":2,"mute":false,"media":{"url":"take-a.mp4","size":83848,"modified":1798208834725.527},"billed":0,"estimate":0},{"id":"B","model":"С приближением","start":2,"mute":false,"media":{"url":"take-b.mp4","size":160352,"modified":1798208841303.2056},"billed":0,"estimate":0}]}],"qc":{"errors":[],"review":[{"type":"freeze","start":0,"end":1.083333},{"type":"silence","start":0,"end":4},{"type":"freeze","start":2,"end":4}],"peak":null,"loudness":-70},"version":"a62f95385c0aefee2cc7"}, $=id=>document.getElementById(id);
-function put(id,t){$(id).textContent=t;if(id==='play')$(id).dataset.playing=String(t==='Пауза')}
-const durationText=v=>Number(v.toFixed(3)).toLocaleString('ru-RU')+' с';
-function el(tag,root,text){const x=document.createElement(tag);root.append(x);if(text!=null)x.textContent=text;return x}
+const en={"Проверь размер и FPS":"Check dimensions and frame rate","Разрешён только локальный тестовый стенд":"Use a local test server only","Нужен HTML":"An HTML file is required","Нужны шаги":"Add at least one step","Проверь zoom и hold":"Check zoom and hold","Поддерживаются show, click, fill":"Supported actions are show, click and fill","Нельзя записывать пароль":"Password capture is not allowed","Шаг ":"Step "," — ожидаемый текст отсутствует":" — expected text not found","Не собрана запись":"Could not assemble the recording","План":"Timeline","Проверь размер":"Check dimensions","Нет клипов":"No clips found","Клип ":"Clip "," — проверь mute, mode и role":" — check mute, mode and role"," — нужны JPG, PNG или WebP и duration":" — supply a JPG, PNG or WebP file and duration"," — HDR требует отдельно согласованной конвертации":" — HDR conversion requires separate approval"," — нужна звуковая дорожка":" — an audio stream is required","Смещение начала дорожек":"Track start times differ"," — сначала выровняй дорожки":" — align tracks first"," — границы в кадрах [startFrame,endFrame)":" — check frame range [startFrame,endFrame)"," — покадровый режим требует mute и отдельного звука":" — frame mode requires mute and separate audio"," — границы клипа":" — check clip boundaries"," — для маски используй mode=frames":" — use mode=frames for masks"," — отрезок короче одного кадра":" — shorter than one frame","Проверь длину речи — возможен обрыв":"Check the narration length for possible truncation","Проверь длину, число кадров или звук результата":"Check output duration, frame count and audio","Лишние аргументы":"Unexpected arguments","Нужен локальный файл":"A local file is required","Нужен новый локальный файл ":"Choose a new local file ending in "," — ожидается объект":" — expected an object"," — неизвестные поля ":" — unknown fields ","FPS — целое или дробь 24000/1001":"Use an integer frame rate or a fraction such as 24000/1001","Недопустимый FPS":"Invalid frame rate","Нет видеопотока":"No video stream","Без звука":"No audio","Разница длины дорожек больше кадра":"Track durations differ by more than one frame","Проверь временные метки и частоту":"Check timestamps and frame rate","По времени ":"Based on duration, "," кадров при ":" frames at ","Нужен локальный путь":"A local path is required","Проверь комплект GigaAM v3":"Check the GigaAM v3 model files","Требуется локальная ASR-модель":"A local ASR model is required","Укажи words или engine gigaam / whisper":"Supply words or choose gigaam or whisper","Нужны текст и слова":"Script and word data are required","Недопустимый текст субтитров":"Invalid subtitle text","Некорректный таймкод слова ":"Invalid word timestamp ","Сверь ударения, артикуляцию, имена и числа с записью":"Check stress, articulation, names and numbers against the recording","HDR требует цветокоррекции":"HDR needs color correction","Нужен CFR SDR с квадратным пикселем":"Use constant-frame-rate SDR with square pixels","Сначала согласуй преобразование частоты":"Approve the frame rate conversion first","Не прочитан файл графики":"Could not read the graphic","Нужен прямоугольник или выпуклая четвёрка точек":"Supply a rectangle or a convex quadrilateral","Нужна привязка на кадре 0":"Anchor frame 0","Нужен 8-bit RGB или RGBA":"Use 8-bit RGB or RGBA","Маска в размере видео":"Match the mask to the video dimensions","Проверь размер выхода":"Check output dimensions","Трек другого формата":"Incompatible track format","Проверь длину трека":"Check track length","Задай focus, regions или track":"Provide focus, regions or track","Проверь размер и FPS маски":"Check mask dimensions and frame rate","Маска короче плана":"Mask is shorter than the shot","Потерян трек. Графика скрыта до следующей привязки":"Tracking lost. Overlay hidden until the next anchor","Выход за край":"Out of bounds","margin от 0 до 0.45":"Use a margin from 0 up to but excluding 0.45","Вписан весь план. Проверь композицию":"Full shot fitted. Check composition","Ошибка обработки видео":"Video processing failed","Проверь длительность маски":"Check mask duration","Изменилось число кадров":"Frame count changed","Проверь расширение результата":"Check the output file extension","Нужны новые имена для результата и отчёта":"Choose new output and report filenames","Нужен стартовый кадр":"Provide a starting frame","Укажи либо prompt, либо multi_prompt":"Choose prompt or multi_prompt","Конечный кадр несовместим с multi_prompt":"An end frame cannot be used with multi_prompt","Сумма длительностей планов отличается от duration":"Shot durations do not add up to duration","Проверь многоплановую сцену и общую длину до 15 с":"Check multi-shot settings and the 15-second total limit","Задай generate_audio явно":"Set generate_audio explicitly","Задай длительность 3–15 с":"Set duration to 3–15 seconds","Нужны need.duration и models":"Supply need.duration and models","Не задан endpoint":"Missing endpoint","Сверить схему и дату":"Verify schema and date","Длина":"Duration","Недоступная длительность":"Unsupported duration","Нет подтверждения ":"Unverified ","Число референсов":"Reference count","Язык речи или звук":"Speech language or audio","Несовместимы multi и last":"Cannot combine multi and last","Речь будет переведена. Подготовь отдельную дорожку":"Speech will be translated. Prepare a separate track","Не подтверждён предел":"Limit unverified","Сравнение по предоставленным данным. Перед сметой сверь актуальную схему и тариф. Разрешения на запуск нет.":"Comparison uses the supplied data. Check current pricing and schema before quoting. No generation authorized.","Неверный ID тестовой сессии":"Invalid test session ID","Порт":"Port","Неверный путь WebDriver":"Invalid WebDriver path"," — проверь сессию и селектор":" — check session and selector","Проверь using":"Check the locator strategy in using","Некорректный элемент":"Invalid element","Не найден элемент ":"Element not found ","Размер снимка отличается от тестового экрана":"Screenshot and test screen dimensions differ","Нужны steps и уникальный appMarker приложения":"Provide steps and a unique appMarker","Допустимы только show и click":"Only show and click are supported","Укажи expect до выполнения действия":"Set expect before running the action","Проверь hold и zoom":"Check hold and zoom","Координаты вне окна":"Coordinates outside the window","Не совпал результат шага ":"Unexpected result at step ","Ошибка записи видео":"Video capture failed","Проверь поля заказа":"Check order fields","Некорректная сумма USD":"Invalid USD amount","Требуется положительная сумма":"Amount must be positive","Нет реквизитов или неверное число позиций":"Missing details or invalid item count","Некорректная или повторная позиция":"Invalid or duplicate item","Заказ отличается от согласованной сметы":"Order differs from the approved quote","Сумма превышает согласованный предел":"Total exceeds the approved limit","Заказ уже отмечен. Проверь статус исходных заданий.":"Order already recorded. Check the original jobs.","Ошибка JSON":"Invalid JSON","Нет обязательной аудиодорожки":"Required audio track missing","Обнаружена запрещённая аудиодорожка":"Unexpected audio track","Вся обязательная дорожка беззвучна":"Required audio track is silent throughout"," — получено ":" — got ",", ожидалось ":", expected ","Частота кадров":"Frame rate","нет измерения":"no measurement","Физика и идентичность":"Physics and identity","Синхронность губ и речь":"Lip sync and speech","Титры и стыки":"Titles and cuts","Прослушивание микса":"Listen to the mix","Образ бренда":"Brand film","Что человек запомнит по последнему кадру?":"What should the viewer remember from the final frame?","Визуальный мотив из первого плана возвращается в финале":"Bring back a visual motif from the opening shot","Продукт":"Product","Какая деталь отличает изделие?":"What detail makes this product distinctive?","Показать механизм и наблюдаемый результат в одной причинной цепочке":"Show the mechanism and its observable effect in sequence","Реклама":"Ad","Что заинтересует покупателя с первого действия?":"What grabs the viewer in the opening action?","Показать товар в работе, подтвердить обещание и оставить время для призыва":"Show the product in use, prove the claim and leave time for a call to action","Компания":"Corporate film","Кто отвечает за результат?":"Who is responsible for the outcome?","Связать героя, процесс и проверяемый результат":"Connect a person and their process to a verifiable result","Поздравление":"Greeting","Кто поздравляет и кто получает подарок?":"Who sends the greeting and who receives the gift?","Проверить адресата и сделать паузу после пожелания":"Check the recipient and pause after the greeting","Демонстрация":"Demo","Какое действие можно повторить?":"What action can viewers repeat?","Исходное состояние, одно действие, читаемый результат реальной сборки":"Show the starting state, one action and a legible result in the real app","Короткий фильм":"Short film","Чего хочет герой и что ему мешает?":"What does the protagonist want and what stands in the way?","Поворот меняет действие героя и смысл финала":"Let a turning point change the action and the meaning of the ending","Переставить склейку и проверить длину реплики на аниматике":"Move the cut and check line length in the animatic","Сверить оригинал, трек и маску, заменить локально":"Check the original, track and mask. Replace locally","Проверить произношение и заменить только реплику, затем проверить губы":"Check pronunciation, replace just the line and verify lip sync","Упростить траекторию. Оставить один главный вектор движения":"Simplify the camera path to a single main direction","Сравнить с утверждённым ракурсом. Выделить диапазон смены лица":"Compare with the approved angle and mark the frames where the face changes","Проверить прототип, сменить ракурс или использовать съёмку либо CAD":"Check the prototype, change the angle or use real footage or CAD","Сопоставить стык, поменять точку склейки или поставить перебивку":"Check continuity, move the cut or add a cutaway","Сверить исходный микс и смещение дорожек":"Check the original mix and track offsets","Проверить соседние кадры и экспозицию":"Check adjacent frames and exposure","Наложить точную надпись локально и проверить на телефоне":"Apply the exact text locally and check on a phone","Проверь ID ":"Check IDs for ","Нужны project, title и mode":"Supply project, title and mode","паспортов":"reference sheets","планов":"shots","Нет планов":"No shots","Тип паспорта ":"Reference type "," — свойства или источник":" — missing properties or source","Длина ":"Duration ","План короче кадра ":"Shot shorter than one frame ","Фильм":"Film","Эталон":"Reference","Проверь файл и ID дубля ":"Check file and take ID for shot ","Начало дубля ":"Take start ","Проверь mute ":"Check mute for ","Проверь ":"Check ","Нет выбранного дубля ":"Selected take not found for ","Уточнить ":"Specify ","Нет паспорта ":"Missing reference ","Нужны оба состояния действия":"Provide both the start and end states","Реплика длиннее плана":"Dialogue exceeds shot duration","Проверить оборудование по прототипу":"Check the equipment against the prototype","Сложное движение с точной деталью. Рассмотреть отдельный крупный план":"Complex movement with fine detail. Consider a separate close-up","Подготовить запасной способ съёмки":"Prepare an alternative way to shoot this","не задано":"unset","Локализовать по кадрам и проверить вручную":"Identify affected frames and check manually","Режимы ":"Available modes ","Проба света":"Lighting test","Посетители выставки":"Exhibition visitors","Показать управление светом":"Demonstrate the light switch","Освещённый стол":"A lit table","В темноте слышен щелчок":"A click in the dark","Свет падает на стол":"Light falls on the table","Попробовать на стенде":"Try it at the booth","матовый металл":"matte metal","графит":"graphite","Включается лампа":"The lamp switches on","Показать изменение света":"Show the change in lighting","Ожидание":"Anticipation","Неподвижный средний план":"Locked medium shot","Тень направлена от лампы":"The shadow falls away from the lamp","Съёмка":"Live footage","Выбери дубль ":"Select a take for shot ","Нужен путь для MP4":"Provide a path for the MP4","Состав проекта изменился, открой актуальную версию":"Project changed. Open the latest review","Проверь формат решений":"Check the decisions file format","Неизвестный или повторный выбор":"Unknown or duplicate selection","Проверь комментарий":"Check the comment","Кадр или дубль не относится к плану":"Frame or take does not belong to this shot","Неизвестный дубль":"Unknown take","Сохрани проект рядом с исходной версией":"Save the project next to the original version","HTML должен лежать рядом с проектом":"Save the HTML next to the project","Медиа проекта вне папки или неизвестный формат":"Media outside the project folder or unsupported format","Нужен отчёт qc.mjs":"Provide a qc.mjs report","Проверь длину отчёта и мастера":"Check the report against the master duration","Идентификатор редакции":"Revision ID","Экспорт решений":"Export decisions","Просмотр":"Preview","Режим просмотра":"View mode","Кадр":"Frame","Пуск":"Play","Предыдущий кадр":"Previous frame","Следующий кадр":"Next frame","Включить звук A":"Unmute A","Планы":"Shots","Подробности плана":"Shot details","Комментарии":"Comments","К этому кадру":"On this frame","Замечание к кадру":"Frame comment","Добавить":"Add","Дубли и расходы":"Takes and costs","Проверка мастера":"Master checks","Паспорта":"Reference sheets","История выбора":"Selection history","Выбор дублей и комментарии хранятся в этом браузере. Чтобы перенести их в проект, экспортируйте решения. Для расходов и публикации нужно отдельное согласование.":"Take selections and comments stay in this browser. Export decisions to use them in your project. Spending and publishing each require separate approval.","Пауза":"Pause"," с":" s","Сохраните изменения экспортом":"Export decisions to save your changes.","Версия ":"Version ","Списано ":"Billed ","Лимит ":"Limit ","Планы · ":"Shots · ","Дубль":"Take","Сравнение":"Compare","План ":"Shot ","Для сравнения нужны два дубля":"Two takes are required to compare","Материал не добавлен":"No media available","Для этого плана пока нет кадра":"No reference frame yet for this shot","Дубль короче монтажного плана":"The take is shorter than the planned shot.","Не удалось открыть клип. Проверьте путь и кодек MP4.":"Could not open the clip. Check the path and MP4 codec.","Выключить звук A":"Mute A","Дубль ":"Take ","Выбран ":"Selected ","Выбрать ":"Choose ","Оценка ":"Estimate ","Проверьте доступность файлов и длительность дублей":"Check file access and take duration.","Сверьте длину мастера и плана":"Check the master duration against the timeline.","Чёрный экран":"Black frame","Стоп-кадр":"Freeze","Тишина":"Silence","Перепад яркости":"Brightness change","Вспышка или склейка":"Flash or cut"}, preferred="ru";
+const langKey='avs:language:'+data.project;
+let lang=preferred==='auto'?(navigator.language.toLowerCase().startsWith('ru')?'ru':'en'):preferred;
+try{const saved=localStorage.getItem(langKey);if(['ru','en'].includes(saved))lang=saved}catch{}
+const tr=key=>lang==='en'&&Object.hasOwn(en,key)?en[key]:key;
+function bind(node,fn,attr){
+ const render=()=>{if(attr)node.setAttribute(attr,fn());else node.textContent=fn()};
+ (node.translations??=new Map()).set(attr,render);
+ node.setAttribute('data-i18n','');
+ render();
+ return node;
+}
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ const button=$('language');
+ button.textContent=lang==='ru'?'EN':'RU';
+ button.title=lang==='ru'?'Switch to English':'Переключить на русский';
+ button.setAttribute('aria-label',button.title);
+ document.querySelectorAll('[data-i18n]').forEach(x=>x.translations.forEach(update=>update()));
+}
+for(const x of document.querySelectorAll('header *,main *,footer')){
+ for(const attr of ['aria-label','placeholder','title']){
+   const key=x.getAttribute(attr);if(Object.hasOwn(en,key))bind(x,()=>tr(key),attr);
+ }
+ const key=x.textContent;
+ if(!x.childElementCount&&Object.hasOwn(en,key))bind(x,()=>tr(key));
+}
+$('language').onclick=()=>{
+ lang=lang==='en'?'ru':'en';
+ try{localStorage.setItem(langKey,lang)}catch{}
+ applyLanguage();
+};
+applyLanguage();
+function put(id,t){
+ const node=$(id);
+ if(id==='play')node.dataset.playing=String(t==='Пауза');
+ if(typeof t==='function')bind(node,t);
+ else if(['play','audio','msg'].includes(id))bind(node,()=>tr(t));
+ else node.textContent=t;
+}
+const durationText=v=>Number(v.toFixed(3)).toLocaleString(lang==='ru'?'ru-RU':'en-US')+tr(' с');
+function el(tag,root,text){
+ const x=document.createElement(tag);root.append(x);
+ if(typeof text==='function')bind(x,text);else if(text!=null)x.textContent=text;
+ return x
+}
+function systemMessage(s){
+ if(lang==='ru')return s;
+ return tr(s).replace(/^Уточнить /,tr('Уточнить ')).replace(/ — свойства или источник$/,tr(' — свойства или источник'))
+  .replace(/"не задано"$/,()=>JSON.stringify(tr('не задано')))
+  .replace(' — получено ',tr(' — получено ')).replace(', ожидалось ',tr(', ожидалось ')).replace(/нет измерения$/,tr('нет измерения'));
+}
 function btn(root,name,fn,active){const b=el('button',root,name);b.type='button';b.onclick=fn;if(active)b.className='on';if(typeof active==='boolean')b.setAttribute('aria-pressed',String(active));return b}
 const key='avs4:'+data.version;
 let state={version:data.version,project:data.project,picks:[],notes:[]};
@@ -457,13 +510,13 @@ function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{put
 const cash=n=>Number.isFinite(n)?'$'+n.toFixed(2):'—';
 const all=data.shots.flatMap(s=>s.takes), billed=all.filter(t=>Number.isFinite(t.billed));
 document.title=data.title+' · Asemic Video Studio';
-put('title',data.title);put('ver','Версия '+data.version.slice(0,8));
-put('subtitle',[data.goal,data.report.direction[0],durationText(data.report.seconds),Number(data.fps.toFixed(3))+' fps'].filter(Boolean).join('  ·  '));
-put('cost',[billed.length?'Списано '+cash(billed.reduce((n,t)=>n+t.billed,0))+' ('+billed.length+'/'+all.length+')':'',Number.isFinite(data.budget)?'Лимит '+cash(data.budget):''].filter(Boolean).join(' · '));
+put('title',data.title);put('ver',()=>tr('Версия ')+data.version.slice(0,8));
+put('subtitle',()=>[data.goal,tr(data.report.direction[0]),durationText(data.report.seconds),Number(data.fps.toFixed(3))+' fps'].filter(Boolean).join('  ·  '));
+put('cost',()=>[billed.length?tr('Списано ')+cash(billed.reduce((n,t)=>n+t.billed,0))+' ('+billed.length+'/'+all.length+')':'',Number.isFinite(data.budget)?tr('Лимит ')+cash(data.budget):''].filter(Boolean).join(' · '));
 $('cost').hidden=!$('cost').textContent;
 $('passports').hidden=!data.passports.length;
 $('historyPanel').hidden=!data.history.length;
-put('railTitle','Планы · '+data.shots.length);
+put('railTitle',()=>tr('Планы · ')+data.shots.length);
 for(const a of data.passports)el('p',$('refs'),a.id+' · '+Object.entries(a.fixed??{}).map(([k,v])=>k+' — '+v).join(', '));
 for(const h of data.history)el('p',$('history'),h.shot+' · '+(h.previous||'—')+' → '+h.take);
 let index=0,mode,a=0,b=1,players=[],offset=[],frame=0,unmute=false;
@@ -486,7 +539,7 @@ function notes(){
  const s=shot(),root=$('notes');root.replaceChildren();
  for(const n of [...data.comments,...state.notes].filter(n=>mode==='Фильм'?n.take==='Фильм':n.shot===s.id)){
   const row=el('p',root);
-  btn(row,time(n.frame)+' · '+n.take,()=>{const j=s.takes.findIndex(t=>t.id===n.take);if(j>=0){a=j;mode='Дубль'}else if(n.take==='Фильм'&&data.master)mode='Фильм';else mode='Эталон';show(n.frame)});
+  btn(row,()=>time(n.frame)+' · '+(['Фильм','Эталон'].includes(n.take)?tr(n.take):n.take),()=>{const j=s.takes.findIndex(t=>t.id===n.take);if(j>=0){a=j;mode='Дубль'}else if(n.take==='Фильм'&&data.master)mode='Фильм';else mode='Эталон';show(n.frame)});
   row.append(document.createTextNode(' '+n.text));
  }
 }
@@ -495,20 +548,20 @@ function show(start=0){
  const s=shot(),screen=$('screen'),compare=mode==='Сравнение',master=mode==='Фильм';
  for(const id of ['screen','tabs','rail','takes','picks'])$(id).replaceChildren();
  screen.classList.toggle('compare',compare);
- put('shotno','План '+s.id+'  ·  '+durationText(s.duration));put('heading',s.action||s.id);
+ put('shotno',()=>tr('План ')+s.id+'  ·  '+durationText(s.duration));put('heading',s.action||s.id);
  put('detail',[s.purpose,s.camera].filter(Boolean).join(' · '));
  $('takePanel').hidden=!s.takes.length;
-  put('warnings',[...data.report.gaps,...s.risks,...s.joins,...s.fixes.map(f=>f.action)].join(' • '));
+  put('warnings',()=>[...data.report.gaps,...s.risks,...s.joins,...s.fixes.map(f=>f.action)].map(systemMessage).join(' • '));
  const tabs=[['Эталон',!!s.first],['Дубль',!!s.takes.length],['Сравнение',s.takes.length>1],['Фильм',!!data.master]];
  for(const [m,available] of tabs){
-   const tab=btn($('tabs'),m,()=>{mode=m;if(a===b)b=a?0:1;show()},m===mode);
+   const tab=btn($('tabs'),()=>tr(m),()=>{mode=m;if(a===b)b=a?0:1;show()},m===mode);
    tab.disabled=!available;
-   if(!available)tab.title=m==='Сравнение'?'Для сравнения нужны два дубля':'Материал не добавлен';
+   if(!available)bind(tab,()=>tr(m==='Сравнение'?'Для сравнения нужны два дубля':'Материал не добавлен'),'title');
  }
  $('bar').max=Math.max(0,(master?data.report.frames:s.to-s.from)-1);
  const items=master?[{media:data.master}]:mode==='Эталон'?[{media:s.first},...(s.last?[{media:s.last}]:[])]:compare?[s.takes[a],s.takes[b]]:[s.takes[a]];
  for(const t of items){
-  if(!t?.media){el('p',screen,'Для этого плана пока нет кадра');continue}
+  if(!t?.media){el('p',screen,()=>tr('Для этого плана пока нет кадра'));continue}
   if(mode==='Эталон'){const img=el('img',screen);img.src=t.media.url;img.alt=s.id;continue}
   const v=el('video',screen);v.playsInline=true;v.muted=players.length>0||!unmute||!!t.mute;v.preload='auto';
   const off=t.start||0;players.push(v);offset.push(off);
@@ -521,21 +574,21 @@ function show(start=0){
  put('audio',items[0]?.mute?'Без звука':unmute?'Выключить звук A':'Включить звук A');
  if(!master&&mode!=='Эталон'){
   for(const name of (compare?['A','B']:['A'])){
-   const sel=el('select',$('picks'));sel.setAttribute('aria-label','Дубль '+name);
-   s.takes.forEach((t,i)=>{const opt=el('option',sel,(compare?name:'Дубль')+' · '+t.id);opt.value=i;opt.selected=i===(name==='A'?a:b);opt.disabled=compare&&i===(name==='A'?b:a)});
+   const sel=el('select',$('picks'));bind(sel,()=>tr('Дубль ')+name,'aria-label');
+   s.takes.forEach((t,i)=>{const opt=el('option',sel,()=>(compare?name:tr('Дубль'))+' · '+t.id);opt.value=i;opt.selected=i===(name==='A'?a:b);opt.disabled=compare&&i===(name==='A'?b:a)});
    sel.onchange=()=>{if(name==='A')a=+sel.value;else b=+sel.value;show(frame)};
   }
  }
  for(const t of s.takes){
-  const item=el('p',$('takes'));btn(item,(pick(s)===t.id?'Выбран ':'Выбрать ')+t.id,()=>{
+  const item=el('p',$('takes'));btn(item,()=>tr(pick(s)===t.id?'Выбран ':'Выбрать ')+t.id,()=>{
     state.picks=state.picks.filter(x=>x.shot!==s.id);state.picks.push({shot:s.id,take:t.id});persist();show(frame)
-  },pick(s)===t.id).classList.add('ico');el('span',item,[t.model,Number.isFinite(t.estimate)?'Оценка '+cash(t.estimate):'',Number.isFinite(t.billed)?'Списано '+cash(t.billed):'',t.issue].filter(Boolean).join(' · '));
+  },pick(s)===t.id).classList.add('ico');el('span',item,()=>[t.model,Number.isFinite(t.estimate)?tr('Оценка ')+cash(t.estimate):'',Number.isFinite(t.billed)?tr('Списано ')+cash(t.billed):'',t.issue].filter(Boolean).join(' · '));
  }
  data.shots.forEach((r,i)=>{
   const button=btn($('rail'),'',()=>change(i),i===index);
   if(r.first){const img=el('img',button);img.src=r.first.url;img.alt=''}
   button.title=r.action||r.id;
-  const caption=el('span',button);el('b',caption,r.id);caption.append(durationText(r.duration));
+  const caption=el('span',button);el('b',caption,r.id);el('time',caption,()=>durationText(r.duration));
  });
  const strip=$('rail'),active=strip.children[index];strip.scrollLeft=scroll;
  if(active.offsetLeft-strip.offsetLeft<scroll||active.offsetLeft-strip.offsetLeft+active.offsetWidth>scroll+strip.clientWidth)
@@ -552,10 +605,10 @@ if(data.qc){
  const root=$('qc'),q=data.qc;root.hidden=false;
  const labels={black:'Чёрный экран',freeze:'Стоп-кадр',silence:'Тишина',flicker:'Перепад яркости','flash-or-cut':'Вспышка или склейка'};
  el('p',root,(q.loudness??'—')+' LUFS · '+(q.peak??'—')+' dBTP');
- for(const error of q.errors)el('p',root,error).className='warn';
+ for(const error of q.errors)el('p',root,()=>systemMessage(error)).className='warn';
  for(const e of q.review){
   const f=Math.round(e.start*data.fps);
-  btn(root,time(f)+'  '+(labels[e.type]??e.type),()=>{mode='Фильм';show(f)});
+  btn(root,()=>time(f)+'  '+tr(labels[e.type]??e.type),()=>{mode='Фильм';show(f)});
  }
 }
 change(0)

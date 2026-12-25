@@ -1,0 +1,27 @@
+{
+  "html": "light.html",
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 24,
+  "steps": [
+    {
+      "selector": "h1",
+      "expect": "#state",
+      "text": "Lights off",
+      "hold": 0.65,
+      "holdCursor": false
+    },
+    {
+      "action": "click",
+      "selector": "#switch",
+      "expect": "#state",
+      "text": "2700 K",
+      "zoom": 1.36,
+      "hold": 2.4,
+      "caption": "Lights on",
+      "holdCursor": false
+    }
+  ]
+}

@@ -31,7 +31,11 @@ header{background:#fff;border-bottom:1px solid #dfe1e2;position:sticky;top:0;z-i
 .identity{min-height:72px;justify-content:space-between}
 .brand{font:800 20px/1.2 var(--head);letter-spacing:-.65px;white-space:nowrap;gap:11px}
 .brand img{width:37px;height:34px}
-.account{gap:20px}
+.account{gap:12px}
+#language{font:650 13px var(--mono);width:46px;padding:0}
+#save{min-width:194px}
+@media(max-width:600px){.account{gap:6px}}
+@media(max-width:350px){.identity .brand{font-size:14px;gap:4px}.identity .brand img{width:24px}.identity{gap:4px}}
 #save{--icon:url('brand/download.svg');padding-inline:17px}
 #ver{font:12px var(--mono);color:var(--muted)}
 main{padding-bottom:20px}
@@ -132,7 +136,7 @@ footer{padding:15px 0 0;margin-top:18px;border-top:1px solid var(--frame);font-s
 <body>
 <header><div class="identity">
 <div class="brand"><img src="brand/mark-color.svg" alt="" width="37" height="34"><strong>Asemic Video Studio</strong></div>
-<div class="account"><small id="ver" title="Идентификатор редакции"></small><button class="primary ico" id="save" aria-label="Экспорт решений" title="Экспорт решений"><span>Экспорт решений</span></button></div>
+<div class="account"><small id="ver" title="Идентификатор редакции"></small><button id="language" type="button" aria-label="Switch to English">EN</button><button class="primary ico" id="save" aria-label="Экспорт решений" title="Экспорт решений"><span>Экспорт решений</span></button></div>
 </div></header>
 <main>
 <div class="summary"><div class="grow"><h1 id="title"></h1><p id="subtitle"></p></div><output id="cost"></output></div>
@@ -163,9 +167,58 @@ footer{padding:15px 0 0;margin-top:18px;border-top:1px solid var(--frame);font-s
 </main>
 <script>
 const data=/*DATA*/null, $=id=>document.getElementById(id);
-function put(id,t){$(id).textContent=t;if(id==='play')$(id).dataset.playing=String(t==='Пауза')}
-const durationText=v=>Number(v.toFixed(3)).toLocaleString('ru-RU')+' с';
-function el(tag,root,text){const x=document.createElement(tag);root.append(x);if(text!=null)x.textContent=text;return x}
+const en=/*STRINGS*/{}, preferred=/*LANG*/"auto";
+const langKey='avs:language:'+data.project;
+let lang=preferred==='auto'?(navigator.language.toLowerCase().startsWith('ru')?'ru':'en'):preferred;
+try{const saved=localStorage.getItem(langKey);if(['ru','en'].includes(saved))lang=saved}catch{}
+const tr=key=>lang==='en'&&Object.hasOwn(en,key)?en[key]:key;
+function bind(node,fn,attr){
+ const render=()=>{if(attr)node.setAttribute(attr,fn());else node.textContent=fn()};
+ (node.translations??=new Map()).set(attr,render);
+ node.setAttribute('data-i18n','');
+ render();
+ return node;
+}
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ const button=$('language');
+ button.textContent=lang==='ru'?'EN':'RU';
+ button.title=lang==='ru'?'Switch to English':'Переключить на русский';
+ button.setAttribute('aria-label',button.title);
+ document.querySelectorAll('[data-i18n]').forEach(x=>x.translations.forEach(update=>update()));
+}
+for(const x of document.querySelectorAll('header *,main *,footer')){
+ for(const attr of ['aria-label','placeholder','title']){
+   const key=x.getAttribute(attr);if(Object.hasOwn(en,key))bind(x,()=>tr(key),attr);
+ }
+ const key=x.textContent;
+ if(!x.childElementCount&&Object.hasOwn(en,key))bind(x,()=>tr(key));
+}
+$('language').onclick=()=>{
+ lang=lang==='en'?'ru':'en';
+ try{localStorage.setItem(langKey,lang)}catch{}
+ applyLanguage();
+};
+applyLanguage();
+function put(id,t){
+ const node=$(id);
+ if(id==='play')node.dataset.playing=String(t==='Пауза');
+ if(typeof t==='function')bind(node,t);
+ else if(['play','audio','msg'].includes(id))bind(node,()=>tr(t));
+ else node.textContent=t;
+}
+const durationText=v=>Number(v.toFixed(3)).toLocaleString(lang==='ru'?'ru-RU':'en-US')+tr(' с');
+function el(tag,root,text){
+ const x=document.createElement(tag);root.append(x);
+ if(typeof text==='function')bind(x,text);else if(text!=null)x.textContent=text;
+ return x
+}
+function systemMessage(s){
+ if(lang==='ru')return s;
+ return tr(s).replace(/^Уточнить /,tr('Уточнить ')).replace(/ — свойства или источник$/,tr(' — свойства или источник'))
+  .replace(/"не задано"$/,()=>JSON.stringify(tr('не задано')))
+  .replace(' — получено ',tr(' — получено ')).replace(', ожидалось ',tr(', ожидалось ')).replace(/нет измерения$/,tr('нет измерения'));
+}
 function btn(root,name,fn,active){const b=el('button',root,name);b.type='button';b.onclick=fn;if(active)b.className='on';if(typeof active==='boolean')b.setAttribute('aria-pressed',String(active));return b}
 const key='avs4:'+data.version;
 let state={version:data.version,project:data.project,picks:[],notes:[]};
@@ -174,13 +227,13 @@ function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{put
 const cash=n=>Number.isFinite(n)?'$'+n.toFixed(2):'—';
 const all=data.shots.flatMap(s=>s.takes), billed=all.filter(t=>Number.isFinite(t.billed));
 document.title=data.title+' · Asemic Video Studio';
-put('title',data.title);put('ver','Версия '+data.version.slice(0,8));
-put('subtitle',[data.goal,data.report.direction[0],durationText(data.report.seconds),Number(data.fps.toFixed(3))+' fps'].filter(Boolean).join('  ·  '));
-put('cost',[billed.length?'Списано '+cash(billed.reduce((n,t)=>n+t.billed,0))+' ('+billed.length+'/'+all.length+')':'',Number.isFinite(data.budget)?'Лимит '+cash(data.budget):''].filter(Boolean).join(' · '));
+put('title',data.title);put('ver',()=>tr('Версия ')+data.version.slice(0,8));
+put('subtitle',()=>[data.goal,tr(data.report.direction[0]),durationText(data.report.seconds),Number(data.fps.toFixed(3))+' fps'].filter(Boolean).join('  ·  '));
+put('cost',()=>[billed.length?tr('Списано ')+cash(billed.reduce((n,t)=>n+t.billed,0))+' ('+billed.length+'/'+all.length+')':'',Number.isFinite(data.budget)?tr('Лимит ')+cash(data.budget):''].filter(Boolean).join(' · '));
 $('cost').hidden=!$('cost').textContent;
 $('passports').hidden=!data.passports.length;
 $('historyPanel').hidden=!data.history.length;
-put('railTitle','Планы · '+data.shots.length);
+put('railTitle',()=>tr('Планы · ')+data.shots.length);
 for(const a of data.passports)el('p',$('refs'),a.id+' · '+Object.entries(a.fixed??{}).map(([k,v])=>k+' — '+v).join(', '));
 for(const h of data.history)el('p',$('history'),h.shot+' · '+(h.previous||'—')+' → '+h.take);
 let index=0,mode,a=0,b=1,players=[],offset=[],frame=0,unmute=false;
@@ -203,7 +256,7 @@ function notes(){
  const s=shot(),root=$('notes');root.replaceChildren();
  for(const n of [...data.comments,...state.notes].filter(n=>mode==='Фильм'?n.take==='Фильм':n.shot===s.id)){
   const row=el('p',root);
-  btn(row,time(n.frame)+' · '+n.take,()=>{const j=s.takes.findIndex(t=>t.id===n.take);if(j>=0){a=j;mode='Дубль'}else if(n.take==='Фильм'&&data.master)mode='Фильм';else mode='Эталон';show(n.frame)});
+  btn(row,()=>time(n.frame)+' · '+(['Фильм','Эталон'].includes(n.take)?tr(n.take):n.take),()=>{const j=s.takes.findIndex(t=>t.id===n.take);if(j>=0){a=j;mode='Дубль'}else if(n.take==='Фильм'&&data.master)mode='Фильм';else mode='Эталон';show(n.frame)});
   row.append(document.createTextNode(' '+n.text));
  }
 }
@@ -212,20 +265,20 @@ function show(start=0){
  const s=shot(),screen=$('screen'),compare=mode==='Сравнение',master=mode==='Фильм';
  for(const id of ['screen','tabs','rail','takes','picks'])$(id).replaceChildren();
  screen.classList.toggle('compare',compare);
- put('shotno','План '+s.id+'  ·  '+durationText(s.duration));put('heading',s.action||s.id);
+ put('shotno',()=>tr('План ')+s.id+'  ·  '+durationText(s.duration));put('heading',s.action||s.id);
  put('detail',[s.purpose,s.camera].filter(Boolean).join(' · '));
  $('takePanel').hidden=!s.takes.length;
-  put('warnings',[...data.report.gaps,...s.risks,...s.joins,...s.fixes.map(f=>f.action)].join(' • '));
+  put('warnings',()=>[...data.report.gaps,...s.risks,...s.joins,...s.fixes.map(f=>f.action)].map(systemMessage).join(' • '));
  const tabs=[['Эталон',!!s.first],['Дубль',!!s.takes.length],['Сравнение',s.takes.length>1],['Фильм',!!data.master]];
  for(const [m,available] of tabs){
-   const tab=btn($('tabs'),m,()=>{mode=m;if(a===b)b=a?0:1;show()},m===mode);
+   const tab=btn($('tabs'),()=>tr(m),()=>{mode=m;if(a===b)b=a?0:1;show()},m===mode);
    tab.disabled=!available;
-   if(!available)tab.title=m==='Сравнение'?'Для сравнения нужны два дубля':'Материал не добавлен';
+   if(!available)bind(tab,()=>tr(m==='Сравнение'?'Для сравнения нужны два дубля':'Материал не добавлен'),'title');
  }
  $('bar').max=Math.max(0,(master?data.report.frames:s.to-s.from)-1);
  const items=master?[{media:data.master}]:mode==='Эталон'?[{media:s.first},...(s.last?[{media:s.last}]:[])]:compare?[s.takes[a],s.takes[b]]:[s.takes[a]];
  for(const t of items){
-  if(!t?.media){el('p',screen,'Для этого плана пока нет кадра');continue}
+  if(!t?.media){el('p',screen,()=>tr('Для этого плана пока нет кадра'));continue}
   if(mode==='Эталон'){const img=el('img',screen);img.src=t.media.url;img.alt=s.id;continue}
   const v=el('video',screen);v.playsInline=true;v.muted=players.length>0||!unmute||!!t.mute;v.preload='auto';
   const off=t.start||0;players.push(v);offset.push(off);
@@ -238,21 +291,21 @@ function show(start=0){
  put('audio',items[0]?.mute?'Без звука':unmute?'Выключить звук A':'Включить звук A');
  if(!master&&mode!=='Эталон'){
   for(const name of (compare?['A','B']:['A'])){
-   const sel=el('select',$('picks'));sel.setAttribute('aria-label','Дубль '+name);
-   s.takes.forEach((t,i)=>{const opt=el('option',sel,(compare?name:'Дубль')+' · '+t.id);opt.value=i;opt.selected=i===(name==='A'?a:b);opt.disabled=compare&&i===(name==='A'?b:a)});
+   const sel=el('select',$('picks'));bind(sel,()=>tr('Дубль ')+name,'aria-label');
+   s.takes.forEach((t,i)=>{const opt=el('option',sel,()=>(compare?name:tr('Дубль'))+' · '+t.id);opt.value=i;opt.selected=i===(name==='A'?a:b);opt.disabled=compare&&i===(name==='A'?b:a)});
    sel.onchange=()=>{if(name==='A')a=+sel.value;else b=+sel.value;show(frame)};
   }
  }
  for(const t of s.takes){
-  const item=el('p',$('takes'));btn(item,(pick(s)===t.id?'Выбран ':'Выбрать ')+t.id,()=>{
+  const item=el('p',$('takes'));btn(item,()=>tr(pick(s)===t.id?'Выбран ':'Выбрать ')+t.id,()=>{
     state.picks=state.picks.filter(x=>x.shot!==s.id);state.picks.push({shot:s.id,take:t.id});persist();show(frame)
-  },pick(s)===t.id).classList.add('ico');el('span',item,[t.model,Number.isFinite(t.estimate)?'Оценка '+cash(t.estimate):'',Number.isFinite(t.billed)?'Списано '+cash(t.billed):'',t.issue].filter(Boolean).join(' · '));
+  },pick(s)===t.id).classList.add('ico');el('span',item,()=>[t.model,Number.isFinite(t.estimate)?tr('Оценка ')+cash(t.estimate):'',Number.isFinite(t.billed)?tr('Списано ')+cash(t.billed):'',t.issue].filter(Boolean).join(' · '));
  }
  data.shots.forEach((r,i)=>{
   const button=btn($('rail'),'',()=>change(i),i===index);
   if(r.first){const img=el('img',button);img.src=r.first.url;img.alt=''}
   button.title=r.action||r.id;
-  const caption=el('span',button);el('b',caption,r.id);caption.append(durationText(r.duration));
+  const caption=el('span',button);el('b',caption,r.id);el('time',caption,()=>durationText(r.duration));
  });
  const strip=$('rail'),active=strip.children[index];strip.scrollLeft=scroll;
  if(active.offsetLeft-strip.offsetLeft<scroll||active.offsetLeft-strip.offsetLeft+active.offsetWidth>scroll+strip.clientWidth)
@@ -269,10 +322,10 @@ if(data.qc){
  const root=$('qc'),q=data.qc;root.hidden=false;
  const labels={black:'Чёрный экран',freeze:'Стоп-кадр',silence:'Тишина',flicker:'Перепад яркости','flash-or-cut':'Вспышка или склейка'};
  el('p',root,(q.loudness??'—')+' LUFS · '+(q.peak??'—')+' dBTP');
- for(const error of q.errors)el('p',root,error).className='warn';
+ for(const error of q.errors)el('p',root,()=>systemMessage(error)).className='warn';
  for(const e of q.review){
   const f=Math.round(e.start*data.fps);
-  btn(root,time(f)+'  '+(labels[e.type]??e.type),()=>{mode='Фильм';show(f)});
+  btn(root,()=>time(f)+'  '+tr(labels[e.type]??e.type),()=>{mode='Фильм';show(f)});
  }
 }
 change(0)

@@ -1,3 +1,4 @@
+import {english} from './i18n.mjs';
 import {spawnSync} from 'node:child_process';
 import {join} from 'node:path';
 import {binary,doctor} from './runtime.mjs';
@@ -6,7 +7,7 @@ try{
   if(cmd==='doctor')console.log(JSON.stringify(doctor(),null,2));
   else{
     if(!['track','reframe','speech','demo'].includes(cmd))throw Error('doctor | track | reframe | speech | demo');
-    const env={...process.env,PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1'};
+    const env={...process.env,AVS_LANG:english?'en':'ru',PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1'};
     for(const name of ['ffmpeg','ffprobe']){
       try{env['AVS_'+name.toUpperCase()]=binary(name)}
       catch(e){if(cmd!=='speech'||env['AVS_'+name.toUpperCase()])throw e}

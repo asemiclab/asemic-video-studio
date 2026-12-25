@@ -2,7 +2,7 @@
 name: asemic-video-studio
 description: Create and review videos, storyboards, local edits, subtitles and quality checks. Создавай рекламные ролики, демонстрации приложений, поздравления и короткие фильмы. Готовь сценарий, раскадровку через ImageGen, аниматик и смету. Веди дубли, локальный монтаж, трекинг, проверку речи, субтитры, адаптацию форматов, согласование и контроль качества видео. Платная генерация только по явному согласованию объёма и стоимости. Для одиночной картинки и простого анализа записи выбери профильный инструмент.
 metadata:
-  version: "4.1.0"
+  version: "4.1.1"
 ---
 
 # Asemic Video Studio
@@ -15,6 +15,12 @@ metadata:
 - For an unconfigured profile, ask in one message for missing preferences only. Offer Russian or English, planning, local editing or optional tools, and a project folder outside the installation. Use the current language and request as defaults. Never demand setup for a simple task.
 - With consent, save language and optional absolute executable paths using `node scripts/setup.mjs configure --lang en` or `--lang ru`. Optional flags are `--ffmpeg`, `--ffprobe`, `--python`. Use `--replace` only on request. The terminal wizard is `node scripts/setup.mjs`. Show missing prerequisites for the selected operation. Never save credentials or upload footage during setup.
 - Free use is non-commercial only. For commercial requests explain the need for separate permission from Asemic Lab. Respect the user's existing permission. Before any paid generation, agree on the scope and cost separately.
+
+## Language / Язык
+
+- For English requests follow [the English production guide](references/english.md). Use English for project descriptions, interface examples, prompts, accessibility labels, reviews and delivery notes unless the user specifies another language for the film. Follow the same technical checks and spending limits in either language.
+- Для русскоязычных проектов используй инструкции ниже. Язык интерфейса и язык ролика могут отличаться. Не переводи исходные материалы, имена и комментарии без запроса.
+- Use `AVS_LANG=en` or `AVS_LANG=ru` for one process, or use the saved profile. `node scripts/studio.mjs review PROJECT NEW.html en` sets the initial review language. Use `ru` for Russian. The viewer can switch languages in the header. Keep the same project ID and review version for both languages.
 
 ## Инструменты проекта
 

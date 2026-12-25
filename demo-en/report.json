@@ -1,0 +1,71 @@
+{
+  "status": "review",
+  "errors": [],
+  "review": [
+    {
+      "type": "freeze",
+      "start": 0,
+      "end": 1.083333
+    },
+    {
+      "type": "silence",
+      "start": 0,
+      "end": 4
+    },
+    {
+      "type": "freeze",
+      "start": 2,
+      "end": 4
+    }
+  ],
+  "accepted": [],
+  "cuts": [
+    {
+      "time": 2,
+      "score": 11.523
+    }
+  ],
+  "loudness": -70,
+  "peak": null,
+  "meta": {
+    "duration": 4,
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "start_time": "0.000000",
+      "duration": "4.000000",
+      "nb_frames": "96",
+      "disposition": {
+        "attached_pic": 0
+      }
+    },
+    "audio": {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "4.000000",
+      "nb_frames": "189",
+      "disposition": {
+        "attached_pic": 0
+      }
+    },
+    "expectedFrames": 96,
+    "warnings": [],
+    "decoded": true
+  },
+  "manual": [
+    "Physics and identity",
+    "Lip sync and speech",
+    "Titles and cuts",
+    "Listen to the mix"
+  ]
+}

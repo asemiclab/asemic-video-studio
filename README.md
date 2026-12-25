@@ -1,23 +1,29 @@
-# Asemic Video Studio 4.1.0
+# Asemic Video Studio 4.1.1
 
-**[Русский](README.ru.md)** · [Download](https://github.com/asemiclab/asemic-video-studio/releases/tag/v4.1.0) · [License](LICENSE) · [Brand](BRAND.md)
+**[Русский](README.ru.md)** · [Download](https://github.com/asemiclab/asemic-video-studio/releases/tag/v4.1.1) · [License](LICENSE) · [Brand](BRAND.md)
 
 A Codex skill for planning a film, editing footage locally and reviewing individual takes in a browser. Use it for a personal film, a class project or a walkthrough of your own app.
 
 **Free for non-commercial use only.** Get separate written permission from Asemic Lab before using it for advertising, monetized content, paid work or resale. Third-party services may charge separately.
 
-![A frame from the lighting control demo](demo/01.jpg)
+![A frame from the lighting control demo](demo-en/01.jpg)
 
 ## Try it in a minute
 
-Download the release ZIP, extract it and open **demo/studio.html** in a browser with H.264 playback. Keep the entire folder together. No account, server or installation is required to watch the demo.
+Download the release ZIP, extract it and open **demo-en/studio.html** in a browser with H.264 playback. Keep the entire folder together. No account, server or installation is required to watch the demo.
 
-1. Choose shot **02**, then **Сравнение** (Compare). A shows the room. B zooms in on the control.
-2. Use **Пуск** (Play), step a frame and select **Выбрать A** (Choose A).
-3. Add a comment with **Добавить** and save a JSON file with **Экспорт решений**. Browser storage depends on local file permissions. Export before moving files or clearing browser data.
-4. Switch to **Фильм** (Film) to see the last render. Selecting a take does not re-render it.
+1. Choose shot **02**, then **Compare**. A shows the room. B zooms in on the control.
+2. Use **Play**, step a frame and select **Choose A**.
+3. Add a comment with **Add** and save a JSON file with **Export decisions**. Browser storage depends on local file permissions. Export before moving files or clearing browser data.
+4. Switch to **Film** to see the last render. Selecting a take does not re-render it.
 
-The four-second demo intentionally contains silence and still intervals. Its quality report flags both for review. The studio controls, reference files and some command messages are in Russian. Onboarding and user guides are available in English and Russian. Codex can answer in your language.
+The four-second demo intentionally contains silence and still intervals. Its quality report flags both for review. Use **RU** or **EN** in the header to change the interface without resetting playback or notes. The browser remembers the choice per project when local storage is available. The project text and original footage stay in their own language. Open **demo/studio.html** for the Russian film.
+
+## Choose a language
+
+In setup choose **en** or **ru**. For one command use the environment variable `AVS_LANG`. To set the starting language of a new page, use `node asemic-video-studio/scripts/studio.mjs review my-film/project.json my-film/review.html en`. Supported values are `en`, `ru` and `auto` (browser preference). A viewer's saved choice takes precedence. Decisions are compatible across both languages. Existing exported pages retain their original interface until regenerated.
+
+See the [English production guide](asemic-video-studio/references/english.md) for storyboards, tracking, speech, budget approval and delivery. The detailed original reference sheets below are in Russian.
 
 ## Install
 
@@ -64,7 +70,7 @@ To uninstall, move the installed skill folder out of the skills directory. Optio
 ## Make your own copy of the demo
 
 ~~~sh
-node demo.mjs my-film
+node demo.mjs my-film en
 node asemic-video-studio/scripts/studio.mjs inspect my-film/project.json
 ~~~
 
@@ -76,10 +82,10 @@ node asemic-video-studio/scripts/studio.mjs cut my-film/revised.json my-film/rev
 node asemic-video-studio/scripts/qc.mjs my-film/revised.mp4 - my-film/qc.json
 ~~~
 
-Use new output names each time. The review version includes file modification times. Create the working copy **before** exporting decisions. If media changed, rebuild with `node asemic-video-studio/scripts/studio.mjs review my-film/project.json my-film/check.html` and review again. Review HTML contains project details, comments and potentially costs. Inspect it and the referenced files before sharing. Only open trusted projects. The local studio makes no network requests. Online generation is separate and requires authorization.
+Use new output names each time. The review version includes file modification times. Create the working copy **before** exporting decisions. If media changed, rebuild with `node asemic-video-studio/scripts/studio.mjs review my-film/project.json my-film/check.html en` and review again. Review HTML contains project details, comments and potentially costs. Inspect it and the referenced files before sharing. Only open trusted projects. The local studio makes no network requests. Online generation is separate and requires authorization.
 
 ## Verification
 
-Run `node tests/portable.mjs` for install, backup, profile and demo checks. Run `node tests/avs-acceptance.mjs` with FFmpeg, FFprobe, Python, NumPy and OpenCV. Run `python tests/avs-review.py demo/studio.html tmp/ui` with Playwright and its browser for the interactive test. Tests write to `tmp/`. After intentionally changing the skill, review the diff and regenerate its checksum list with `node tests/manifest.mjs`. The list detects accidental changes and does not authenticate the publisher.
+Run `node tests/portable.mjs` for install, backup, profile and demo checks. Run `node tests/avs-acceptance.mjs` with FFmpeg, FFprobe, Python, NumPy and OpenCV. Run `python tests/avs-review.py demo-en/studio.html tmp/ui` with Playwright and its browser for the interactive test. Tests write to `tmp/`. After intentionally changing the skill, review the diff and regenerate its checksum list with `node tests/manifest.mjs`. The list detects accidental changes and does not authenticate the publisher.
 
 [Skill instructions](asemic-video-studio/SKILL.md) · [Project format](asemic-video-studio/references/project.md) · [Local editing](asemic-video-studio/references/local.md) · [Media tools](asemic-video-studio/references/tools.md) · [Cloud approval](asemic-video-studio/references/cloud.md)

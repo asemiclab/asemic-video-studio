@@ -1,4 +1,5 @@
 """Scripted, local-only browser capture with visible cursor, focus and assertions."""
+from avs_i18n import tr
 import os, time, json, math, sys, subprocess as sp, tempfile
 from pathlib import Path
 from urllib.parse import urlparse
@@ -10,15 +11,15 @@ from playwright.sync_api import sync_playwright
 def demo(c,base,out,ff):
     width,height=c.get('size',[1280,720]);fps=c.get('fps',24)
     if not all(type(v)==int and 240<=v<=4096 and v%2==0 for v in (width,height)) or not isinstance(fps,int) or not 1<=fps<=60:
-        raise ValueError('Проверь размер и FPS')
+        raise ValueError(tr('Проверь размер и FPS'))
     if 'url' in c:
         u=urlparse(c['url'])
         if u.scheme!='http' or u.hostname not in ['localhost','127.0.0.1','::1'] or u.username:
-            raise ValueError('Разрешён только локальный тестовый стенд')
+            raise ValueError(tr('Разрешён только локальный тестовый стенд'))
         url=u.geturl(); folder=None
     else:
         html=(base/c['html']).resolve(strict=True)
-        if html.suffix.lower() not in ('.html','.htm'):raise ValueError('Нужен HTML')
+        if html.suffix.lower() not in ('.html','.htm'):raise ValueError(tr('Нужен HTML'))
         folder=html.parent;url=html.as_uri()
     def route(req):
         v=urlparse(req.request.url)
@@ -28,7 +29,7 @@ def demo(c,base,out,ff):
             ok=v.scheme=='http' and v.netloc==u.netloc and req.request.method in ('GET','HEAD')
         if ok:req.continue_()
         else:req.abort()
-    if not c.get('steps'):raise ValueError('Нужны шаги')
+    if not c.get('steps'):raise ValueError(tr('Нужны шаги'))
     frames=0;events=[]
     with tempfile.TemporaryDirectory() as temp,sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True,chromium_sandbox=True,channel=c.get('channel','msedge' if sys.platform=='win32' else 'chromium'))
@@ -56,9 +57,9 @@ def demo(c,base,out,ff):
         try:
             for i,step in enumerate(c['steps']):
                 begin=frames;z=float(step.get('zoom',1));hold=float(step.get('hold',1))
-                if not 1<=z<=4 or not .1<=hold<=60:raise ValueError('Проверь zoom и hold')
+                if not 1<=z<=4 or not .1<=hold<=60:raise ValueError(tr('Проверь zoom и hold'))
                 action=step.get('action','show')
-                if action not in ['click','fill','show']:raise ValueError('Поддерживаются show, click, fill')
+                if action not in ['click','fill','show']:raise ValueError(tr('Поддерживаются show, click, fill'))
                 target=page.locator(step['selector'])
                 target.wait_for(state='visible');target.scroll_into_view_if_needed()
                 rect=target.bounding_box()
@@ -73,12 +74,12 @@ def demo(c,base,out,ff):
                     for _ in range(max(1,round(.12*fps))):paint(grab(),x,y,z,True)
                     target.click()
                 elif action=='fill':
-                    if target.get_attribute('type')=='password':raise ValueError('Нельзя записывать пароль')
+                    if target.get_attribute('type')=='password':raise ValueError(tr('Нельзя записывать пароль'))
                     target.fill(step['value'])
                 expected=page.locator(step['expect'])
                 expected.wait_for(state='visible')
                 if 'text' in step and step['text'] not in expected.inner_text():
-                    raise ValueError('Шаг '+str(i+1)+' — ожидаемый текст отсутствует')
+                    raise ValueError(tr('Шаг ')+str(i+1)+tr(' — ожидаемый текст отсутствует'))
                 if step.get('caption'):
                     page.evaluate("""([text,z,x,y])=>{
                       const e=document.createElement('span');e.id='__avs_caption__';e.textContent=text;
@@ -94,7 +95,7 @@ def demo(c,base,out,ff):
                     time.sleep(max(0,start+done/fps-time.monotonic()))
                 events.append(dict(step=i+1,start=begin,end=frames,action=action,verified=True))
             writer.stdin.close()
-            if writer.wait():raise ValueError('Не собрана запись')
+            if writer.wait():raise ValueError(tr('Не собрана запись'))
         finally:
             if writer.poll() is None:writer.kill();writer.wait()
             browser.close()
