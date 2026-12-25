@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: data:; font-src data: 'self' file:; media-src 'self' file:; connect-src 'none'">
+<title>Asemic Video Studio</title>
+<!--FONT_LICENSES-->
+<style>
+@font-face{font-family:Manrope;src:url('brand/Manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Inter;src:url('brand/Inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('brand/JetBrainsMono.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{--ink:#1f1f1f;--canvas:#f6f6f6;--frame:#c4c7ca;--muted:#565b60;--accent:#dbf162;--focus:#51659c;--mono:'JetBrains Mono',monospace;--head:Manrope,Inter,sans-serif;--pad:clamp(16px,2.4vw,48px)}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;color:var(--ink);background:var(--canvas);font:14px/1.48 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit;min-height:44px;background:white;border-radius:7px;border:1px solid var(--frame);padding:8px 13px;max-width:100%}
+button,select{cursor:pointer;font-weight:550}
+button,header,.row,.identity,.transport,.summary,.account,.time,.railtop,.brand{display:flex;align-items:center;gap:10px}
+button{justify-content:center;line-height:1.25}
+button:not(:disabled):hover,select:hover{border-color:var(--ink);background-color:var(--canvas)}
+button:disabled,select:disabled{color:#71757a;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.primary,.primary:not(:disabled):hover{background:var(--accent);border-color:transparent;color:var(--ink);font-weight:650}
+.primary:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.ico:before{content:'';flex:none;width:20px;height:20px;background:currentColor;mask:var(--icon) center / contain no-repeat}
+.grow{flex:1;min-width:0}
+header{background:#fff;border-bottom:1px solid #dfe1e2;position:sticky;top:0;z-index:5}
+.identity,main{max-width:1780px;margin:auto;width:100%;padding-inline:var(--pad)}
+.identity{min-height:72px;justify-content:space-between}
+.brand{font:800 20px/1.2 var(--head);letter-spacing:-.65px;white-space:nowrap;gap:11px}
+.brand img{width:37px;height:34px}
+.account{gap:20px}
+#save{--icon:url('brand/download.svg');padding-inline:17px}
+#ver{font:12px var(--mono);color:var(--muted)}
+main{padding-bottom:20px}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+h1,h2{font-family:var(--head);font-weight:800;line-height:1.2}
+h1{font-size:clamp(23px,2.1vw,34px);letter-spacing:-.85px}
+h2{font-size:17px;letter-spacing:-.35px}
+.summary{padding:21px 0 18px;gap:12px;flex-wrap:wrap}
+#subtitle{color:var(--muted);font-size:13px;margin-top:6px;white-space:pre-wrap}
+#cost,.time,#clock,.rail button span,#shotno,#qc p,#takes span,#history p,#notes button{font:12px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+#cost,.time,#takes span,#history p,#qc p,#shotno{color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,26vw,410px);align-items:start;gap:clamp(16px,1.8vw,32px)}
+section,aside{min-width:0}
+section{position:sticky;top:86px}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:3px;border:1px solid #dfe1e2;background:#e9ebec;border-radius:10px;gap:3px}
+#tabs button{background:transparent;border-color:transparent;color:var(--muted);padding:8px 4px;min-width:0}
+#tabs button:disabled{color:#65696d}
+#tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #1f1f1f1f}
+#tabs button:not(:disabled):hover{color:var(--ink);border-color:var(--frame)}
+.player{background:var(--ink);margin-top:12px;overflow:hidden;border-radius:10px;color:white}
+#screen{display:flex;align-items:center;justify-content:center;gap:2px;height:clamp(245px,calc(100dvh - 474px),675px);background:#101010}
+#screen>*{flex:1;min-width:0;width:0;height:100%;object-fit:contain}
+#screen>p{padding:16px;text-align:center;height:auto}
+#bar{display:block;width:calc(100% - 32px);padding:0;margin:0 16px;min-height:26px;accent-color:var(--accent);background:transparent;border:0;cursor:pointer}
+.transport{padding:0 14px 12px;gap:6px}
+.transport button{background:transparent;color:#fff;border:1px solid transparent;min-width:44px;padding:8px;gap:6px}
+.transport button:disabled{color:#a7aaad}
+.transport button:hover:not(:disabled){background:#393939;border-color:#626262}
+.transport button:focus-visible,#bar:focus-visible{outline-color:var(--accent)}
+#play{--icon:url('brand/play.svg');width:98px;background:#fff;color:var(--ink)}
+#play[data-playing=true]:before{mask:none;background:linear-gradient(90deg,transparent 20%,currentColor 20% 40%,transparent 40% 60%,currentColor 60% 80%,transparent 80%)}
+#play:hover:not(:disabled){background:var(--accent);color:var(--ink)}
+#play:disabled{color:var(--muted);background:#d0d0d0}
+#back{--icon:url('brand/chevron-left.svg')}
+#next{--icon:url('brand/chevron-right.svg')}
+#clock{font-size:13px;margin-left:6px;color:#fff;white-space:nowrap}
+#audio{font-size:13px;width:160px;white-space:nowrap}
+.railtop{justify-content:space-between;min-height:60px;gap:6px;flex-wrap:wrap}
+.railtop h2,#commentsTitle{display:flex;align-items:center;gap:8px}
+.railtop h2{--icon:url('brand/list.svg')}
+#picks{gap:6px;min-height:44px;min-width:0;max-width:100%;justify-content:end;flex:1}
+#picks select{min-width:0;flex:0 1 auto;text-overflow:ellipsis;font-family:var(--mono);font-size:12px}
+.rail{display:flex;gap:10px;overflow:auto;padding:3px 3px 8px;scrollbar-color:#b3b7bb transparent;scrollbar-width:thin}
+.rail button{flex:0 0 142px;flex-direction:column;justify-content:space-between;align-items:stretch;padding:4px;gap:5px;text-align:left;overflow:hidden;border:2px solid transparent;background:#fff}
+.rail button.on{border-color:var(--ink);background:var(--accent)}
+.rail button span{display:flex;justify-content:space-between;gap:4px;padding-inline:3px}
+.rail button span b{font-weight:700}
+.rail img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+aside{background:white;border:1px solid #dfe1e2;border-radius:11px;overflow:hidden}
+article,.scene{padding:18px 20px;overflow-wrap:anywhere}
+article{border-top:1px solid #e3e5e6}
+#shotno{display:flex;align-items:center;gap:7px;--icon:url('brand/clock.svg');margin-bottom:8px}
+#shotno:before{width:16px;height:16px}
+#heading{font-size:20px;letter-spacing:-.45px}
+#detail,#refs p,#history p,#qc p{margin-top:7px;color:var(--muted)}
+#warnings:not(:empty){border-left:3px solid #faad73;padding-left:9px;margin-top:12px}
+#commentsTitle{--icon:url('brand/edit.svg')}
+#form{margin-top:13px;gap:6px}
+#form button{--icon:url('brand/plus.svg');background:var(--ink);color:#fff;font-size:13px;padding:8px 10px;gap:5px}
+#form button:before{width:16px;height:16px}
+#note{padding:8px 10px;font-size:13px}
+#note::placeholder{color:#64696f}
+#notes p{padding:10px 0 0}
+#notes button,#qc button{margin:7px 0;text-align:left;color:var(--focus)}
+#takes p{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:13px}
+#takes button{font-size:13px;min-width:min(128px,100%);overflow-wrap:anywhere}
+#takes button:not(.on):before{display:none}
+#takes button.on{--icon:url('brand/check.svg');background:var(--canvas);border-color:var(--frame)}
+#takes span{flex:1;min-width:100px}
+.warn{color:#8e4214}
+footer{padding:15px 0 0;margin-top:18px;border-top:1px solid var(--frame);font-size:12px;color:var(--muted)}
+#msg:not(:empty){position:fixed;inset:auto 16px 16px;background:var(--ink);color:white;padding:13px 18px;border-radius:7px;z-index:8}
+@media(min-width:931px) and (max-height:740px){section{position:static}.identity{min-height:62px}.summary{padding:13px 0}}
+@media(max-width:930px){
+ .grid{grid-template-columns:minmax(0,1fr)}section{position:static}
+ #screen{height:auto;aspect-ratio:16/9}#screen.compare{flex-direction:column;aspect-ratio:16/18}
+ #screen.compare>*{width:100%;height:0}
+ #cost{flex-basis:100%}#ver{display:none}.summary{padding:16px 0}
+}
+@media(max-width:600px){
+ :root{--pad:12px}.identity{min-height:64px}.brand{gap:6px;font-size:16px;letter-spacing:-.5px}
+ .brand img{width:29px;height:27px}#save{padding:9px;min-width:44px}#save span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #tabs{gap:1px;grid-template-columns:1fr .9fr 1.32fr .9fr}#tabs button{font-size:12px;padding:5px 0}
+ .summary{gap:6px}#cost{font-size:11px}
+ .transport{padding:0 6px 6px;display:grid;grid-template-columns:44px 44px 44px 1fr;gap:2px}
+ .transport .grow{display:none}#play{grid-column:2;grid-row:1;width:44px;font-size:0;gap:0}
+ #back{grid-column:1;grid-row:1}#next{grid-column:3;grid-row:1}
+ #clock{grid-column:4;grid-row:1;text-align:right;font-size:11px;margin:0 6px 0 0}#audio{grid-column:1/-1;width:100%;border-top-color:#3e3e3e}
+ .rail button{flex-basis:118px}.railtop h2{font-size:15px}#picks select{padding-inline:6px}
+ article,.scene{padding:16px}#form button{font-size:12px}#note{font-size:14px}
+}
+@media(max-width:370px){
+ .railtop{display:grid;grid-template-columns:1fr;padding-block:8px;gap:4px}
+ #picks{justify-content:start}
+}
+</style>
+</head>
+<body>
+<header><div class="identity">
+<div class="brand"><img src="brand/mark-color.svg" alt="" width="37" height="34"><strong>Asemic Video Studio</strong></div>
+<div class="account"><small id="ver" title="Идентификатор редакции"></small><button class="primary ico" id="save" aria-label="Экспорт решений" title="Экспорт решений"><span>Экспорт решений</span></button></div>
+</div></header>
+<main>
+<div class="summary"><div class="grow"><h1 id="title"></h1><p id="subtitle"></p></div><output id="cost"></output></div>
+<div class="grid"><section aria-label="Просмотр">
+<div class="row" id="tabs" role="group" aria-label="Режим просмотра"></div>
+<div class="player">
+<div id="screen"></div>
+<input id="bar" type="range" min="0" value="0" step="1" aria-label="Кадр">
+<div class="transport">
+<button id="play" class="ico">Пуск</button>
+<button id="back" class="ico" aria-label="Предыдущий кадр" title="Предыдущий кадр"></button>
+<button id="next" class="ico" aria-label="Следующий кадр" title="Следующий кадр"></button>
+<output id="clock"></output><span class="grow"></span><button id="audio">Включить звук A</button>
+</div></div>
+<div class="railtop"><h2 class="ico" id="railTitle">Планы</h2><div id="picks" class="row"></div></div>
+<div class="rail" id="rail" aria-labelledby="railTitle"></div>
+</section>
+<aside aria-label="Подробности плана">
+<div class="scene"><div id="shotno" class="ico"></div><h2 id="heading"></h2><p id="detail"></p><div id="warnings" class="warn"></div></div>
+<article><h2 id="commentsTitle" class="ico">Комментарии</h2><form id="form" class="row"><input id="note" class="grow" placeholder="К этому кадру" aria-label="Замечание к кадру" maxlength="800" required><button class="ico">Добавить</button></form><div id="notes"></div></article>
+<article id="takePanel"><h2>Дубли и расходы</h2><div id="takes"></div></article>
+<article id="qc" hidden><h2>Проверка мастера</h2></article>
+<article id="passports"><h2>Паспорта</h2><div id="refs"></div></article>
+<article id="historyPanel"><h2>История выбора</h2><div id="history"></div></article>
+</aside></div>
+<footer>Выбор дублей и комментарии хранятся в этом браузере. Чтобы перенести их в проект, экспортируйте решения. Для расходов и публикации нужно отдельное согласование.</footer>
+<div id="msg" role="status"></div>
+</main>
+<script>
+const data=/*DATA*/null, $=id=>document.getElementById(id);
+function put(id,t){$(id).textContent=t;if(id==='play')$(id).dataset.playing=String(t==='Пауза')}
+const durationText=v=>Number(v.toFixed(3)).toLocaleString('ru-RU')+' с';
+function el(tag,root,text){const x=document.createElement(tag);root.append(x);if(text!=null)x.textContent=text;return x}
+function btn(root,name,fn,active){const b=el('button',root,name);b.type='button';b.onclick=fn;if(active)b.className='on';if(typeof active==='boolean')b.setAttribute('aria-pressed',String(active));return b}
+const key='avs4:'+data.version;
+let state={version:data.version,project:data.project,picks:[],notes:[]};
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch{put('msg','Сохраните изменения экспортом')}}
+const cash=n=>Number.isFinite(n)?'$'+n.toFixed(2):'—';
+const all=data.shots.flatMap(s=>s.takes), billed=all.filter(t=>Number.isFinite(t.billed));
+document.title=data.title+' · Asemic Video Studio';
+put('title',data.title);put('ver','Версия '+data.version.slice(0,8));
+put('subtitle',[data.goal,data.report.direction[0],durationText(data.report.seconds),Number(data.fps.toFixed(3))+' fps'].filter(Boolean).join('  ·  '));
+put('cost',[billed.length?'Списано '+cash(billed.reduce((n,t)=>n+t.billed,0))+' ('+billed.length+'/'+all.length+')':'',Number.isFinite(data.budget)?'Лимит '+cash(data.budget):''].filter(Boolean).join(' · '));
+$('cost').hidden=!$('cost').textContent;
+$('passports').hidden=!data.passports.length;
+$('historyPanel').hidden=!data.history.length;
+put('railTitle','Планы · '+data.shots.length);
+for(const a of data.passports)el('p',$('refs'),a.id+' · '+Object.entries(a.fixed??{}).map(([k,v])=>k+' — '+v).join(', '));
+for(const h of data.history)el('p',$('history'),h.shot+' · '+(h.previous||'—')+' → '+h.take);
+let index=0,mode,a=0,b=1,players=[],offset=[],frame=0,unmute=false;
+const shot=()=>data.shots[index];
+function pick(s){return state.picks.find(p=>p.shot===s.id)?.take||s.selected}
+function change(i){index=i;const s=shot();a=Math.max(0,s.takes.findIndex(t=>t.id===pick(s)));b=a===0?1:0;mode=s.takes.length?'Дубль':s.first?'Эталон':data.master?'Фильм':'Эталон';show()}
+function time(f){const base=Math.round(data.fps),z=n=>String(n).padStart(2,'0');return [Math.floor(f/base/3600),Math.floor(f/base/60)%60,Math.floor(f/base)%60,f%base].map(z).join(':')}
+function pause(){for(const v of players)v.pause();put('play','Пуск')}
+function sync(f){frame=Math.max(0,Math.min(Number($('bar').max),Math.round(f)));$('bar').value=frame;put('clock',time(frame)+' · '+frame)}
+function seek(f){pause();sync(f);players.forEach((v,i)=>{v.currentTime=offset[i]+frame/data.fps})}
+function monitor(){
+ const v=players[0];if(!v||v.paused)return;
+ const t=v.currentTime-offset[0];
+ if(t*data.fps>Number($('bar').max)+.99){seek(Number($('bar').max));return}
+ sync(Math.floor(t*data.fps));
+ if(players[1]&&Math.abs(players[1].currentTime-offset[1]-t)>.065)players[1].currentTime=t+offset[1];
+ requestAnimationFrame(monitor)
+}
+function notes(){
+ const s=shot(),root=$('notes');root.replaceChildren();
+ for(const n of [...data.comments,...state.notes].filter(n=>mode==='Фильм'?n.take==='Фильм':n.shot===s.id)){
+  const row=el('p',root);
+  btn(row,time(n.frame)+' · '+n.take,()=>{const j=s.takes.findIndex(t=>t.id===n.take);if(j>=0){a=j;mode='Дубль'}else if(n.take==='Фильм'&&data.master)mode='Фильм';else mode='Эталон';show(n.frame)});
+  row.append(document.createTextNode(' '+n.text));
+ }
+}
+function show(start=0){
+ const scroll=$('rail').scrollLeft;pause();players=[];offset=[];put('msg','');
+ const s=shot(),screen=$('screen'),compare=mode==='Сравнение',master=mode==='Фильм';
+ for(const id of ['screen','tabs','rail','takes','picks'])$(id).replaceChildren();
+ screen.classList.toggle('compare',compare);
+ put('shotno','План '+s.id+'  ·  '+durationText(s.duration));put('heading',s.action||s.id);
+ put('detail',[s.purpose,s.camera].filter(Boolean).join(' · '));
+ $('takePanel').hidden=!s.takes.length;
+  put('warnings',[...data.report.gaps,...s.risks,...s.joins,...s.fixes.map(f=>f.action)].join(' • '));
+ const tabs=[['Эталон',!!s.first],['Дубль',!!s.takes.length],['Сравнение',s.takes.length>1],['Фильм',!!data.master]];
+ for(const [m,available] of tabs){
+   const tab=btn($('tabs'),m,()=>{mode=m;if(a===b)b=a?0:1;show()},m===mode);
+   tab.disabled=!available;
+   if(!available)tab.title=m==='Сравнение'?'Для сравнения нужны два дубля':'Материал не добавлен';
+ }
+ $('bar').max=Math.max(0,(master?data.report.frames:s.to-s.from)-1);
+ const items=master?[{media:data.master}]:mode==='Эталон'?[{media:s.first},...(s.last?[{media:s.last}]:[])]:compare?[s.takes[a],s.takes[b]]:[s.takes[a]];
+ for(const t of items){
+  if(!t?.media){el('p',screen,'Для этого плана пока нет кадра');continue}
+  if(mode==='Эталон'){const img=el('img',screen);img.src=t.media.url;img.alt=s.id;continue}
+  const v=el('video',screen);v.playsInline=true;v.muted=players.length>0||!unmute||!!t.mute;v.preload='auto';
+  const off=t.start||0;players.push(v);offset.push(off);
+  v.onloadedmetadata=()=>{v.currentTime=off+frame/data.fps;if(master)$('bar').max=Math.max(0,Math.round(v.duration*data.fps)-1);else if(v.duration+0.001<off+s.duration)put('msg','Дубль короче монтажного плана')};
+  v.onended=pause;v.onerror=()=>put('msg','Не удалось открыть клип. Проверьте путь и кодек MP4.');
+  v.src=t.media.url;
+ }
+ for(const id of ['play','back','next','bar','audio'])$(id).disabled=!players.length;
+ if(items[0]?.mute)$('audio').disabled=true;
+ put('audio',items[0]?.mute?'Без звука':unmute?'Выключить звук A':'Включить звук A');
+ if(!master&&mode!=='Эталон'){
+  for(const name of (compare?['A','B']:['A'])){
+   const sel=el('select',$('picks'));sel.setAttribute('aria-label','Дубль '+name);
+   s.takes.forEach((t,i)=>{const opt=el('option',sel,(compare?name:'Дубль')+' · '+t.id);opt.value=i;opt.selected=i===(name==='A'?a:b);opt.disabled=compare&&i===(name==='A'?b:a)});
+   sel.onchange=()=>{if(name==='A')a=+sel.value;else b=+sel.value;show(frame)};
+  }
+ }
+ for(const t of s.takes){
+  const item=el('p',$('takes'));btn(item,(pick(s)===t.id?'Выбран ':'Выбрать ')+t.id,()=>{
+    state.picks=state.picks.filter(x=>x.shot!==s.id);state.picks.push({shot:s.id,take:t.id});persist();show(frame)
+  },pick(s)===t.id).classList.add('ico');el('span',item,[t.model,Number.isFinite(t.estimate)?'Оценка '+cash(t.estimate):'',Number.isFinite(t.billed)?'Списано '+cash(t.billed):'',t.issue].filter(Boolean).join(' · '));
+ }
+ data.shots.forEach((r,i)=>{
+  const button=btn($('rail'),'',()=>change(i),i===index);
+  if(r.first){const img=el('img',button);img.src=r.first.url;img.alt=''}
+  button.title=r.action||r.id;
+  const caption=el('span',button);el('b',caption,r.id);caption.append(durationText(r.duration));
+ });
+ const strip=$('rail'),active=strip.children[index];strip.scrollLeft=scroll;
+ if(active.offsetLeft-strip.offsetLeft<scroll||active.offsetLeft-strip.offsetLeft+active.offsetWidth>scroll+strip.clientWidth)
+   strip.scrollLeft=active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
+ sync(start);notes()
+}
+$('back').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);$('bar').oninput=e=>seek(+e.target.value);
+$('play').onclick=async()=>{if(!players[0].paused)return pause();if(frame>=Number($('bar').max))seek(0);
+ try{await Promise.all(players.map(v=>v.play()));put('play','Пауза');monitor()}catch{pause();put('msg','Проверьте доступность файлов и длительность дублей')}};
+$('audio').onclick=()=>{unmute=!unmute;players[0].muted=!unmute;put('audio',unmute?'Выключить звук A':'Включить звук A')};
+$('form').onsubmit=e=>{e.preventDefault();const text=$('note').value.trim();if(!text)return;const s=mode==='Фильм'?data.shots.find(x=>frame>=x.from&&frame<x.to):shot();if(!s){put('msg','Сверьте длину мастера и плана');return}state.notes.push({shot:s.id,take:mode==='Эталон'||mode==='Фильм'?mode:shot().takes[a].id,frame,text});$('note').value='';persist();notes()};
+$('save').onclick=()=>{const link=document.createElement('a');link.download='decisions-'+data.version+'.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
+if(data.qc){
+ const root=$('qc'),q=data.qc;root.hidden=false;
+ const labels={black:'Чёрный экран',freeze:'Стоп-кадр',silence:'Тишина',flicker:'Перепад яркости','flash-or-cut':'Вспышка или склейка'};
+ el('p',root,(q.loudness??'—')+' LUFS · '+(q.peak??'—')+' dBTP');
+ for(const error of q.errors)el('p',root,error).className='warn';
+ for(const e of q.review){
+  const f=Math.round(e.start*data.fps);
+  btn(root,time(f)+'  '+(labels[e.type]??e.type),()=>{mode='Фильм';show(f)});
+ }
+}
+change(0)
+</script></body></html>

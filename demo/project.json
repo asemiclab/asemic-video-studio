@@ -1,0 +1,125 @@
+{
+  "project": "AVS-Light",
+  "title": "Тёплый вечер",
+  "mode": "demo",
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "audience": "Пользователь приложения",
+  "goal": "Включение света",
+  "ending": "Подтверждение температуры",
+  "passports": [
+    {
+      "id": "Светильник",
+      "type": "product",
+      "source": "light.html",
+      "fixed": {
+        "Комната": "гостиная",
+        "Температура": "2700 К"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "01",
+      "action": "Выбор сценария",
+      "purpose": "До включения",
+      "camera": "Экран приложения",
+      "physics": "Проверка состояния переключателя",
+      "emotion": "Спокойствие",
+      "method": "Запись интерфейса",
+      "duration": 1,
+      "first": "01.jpg",
+      "refs": [
+        "Светильник"
+      ],
+      "selected": "A",
+      "takes": [
+        {
+          "id": "A",
+          "file": "take-a.mp4",
+          "start": 0,
+          "model": "Общий план",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        },
+        {
+          "id": "B",
+          "file": "take-b.mp4",
+          "start": 0,
+          "model": "С приближением",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "action": "Касание кнопки",
+      "purpose": "Показать действие",
+      "camera": "Экран приложения",
+      "physics": "Проверка состояния переключателя",
+      "emotion": "Спокойствие",
+      "method": "Запись интерфейса",
+      "duration": 1,
+      "first": "02.jpg",
+      "refs": [
+        "Светильник"
+      ],
+      "selected": "B",
+      "takes": [
+        {
+          "id": "A",
+          "file": "take-a.mp4",
+          "start": 1,
+          "model": "Общий план",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        },
+        {
+          "id": "B",
+          "file": "take-b.mp4",
+          "start": 1,
+          "model": "С приближением",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "action": "Тёплый свет",
+      "purpose": "Проверить состояние",
+      "camera": "Экран приложения",
+      "physics": "Проверка состояния переключателя",
+      "emotion": "Спокойствие",
+      "method": "Запись интерфейса",
+      "duration": 2,
+      "first": "03.jpg",
+      "refs": [
+        "Светильник"
+      ],
+      "selected": "A",
+      "takes": [
+        {
+          "id": "A",
+          "file": "take-a.mp4",
+          "start": 2,
+          "model": "Общий план",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        },
+        {
+          "id": "B",
+          "file": "take-b.mp4",
+          "start": 2,
+          "model": "С приближением",
+          "billedUSD": 0,
+          "estimateUSD": 0
+        }
+      ]
+    }
+  ],
+  "master": "master.mp4",
+  "qc": "report.json"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Asemic Video Studio"
+  short_description: "Режиссура, дубли, монтаж, проверка и выпуск видео"
+  default_prompt: "Используй $asemic-video-studio для первого запуска. Проверь доступные инструменты и помоги собрать короткое учебное видео локально. / Check my setup and help me make a short learning video locally."
